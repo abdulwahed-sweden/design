@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "summary-card",
+  "title": "Summary card",
+  "description": "\"Kom ihåg\": the unit summary on an ink slab.",
+  "registryDependencies": [
+    "utils",
+    "https://abdulwahed-sweden.github.io/design/r/subject-patterns.json",
+    "https://abdulwahed-sweden.github.io/design/r/subject-cover.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/summary-card.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport type { SubjectIconName } from \"@/registry/atlas/icons/subject-icon\"\nimport { CropMarks } from \"@/registry/atlas/subject/crop-marks\"\n\n/**\n * \"Kom ihåg\": the summary of a LearningUnit on an ink slab, designed to be\n * worth a screenshot. The subject pattern sits only in the top band.\n */\nexport function SummaryCard({\n  subject,\n  title = \"Kom ihåg\",\n  eyebrow,\n  feature,\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"article\">, \"title\"> & {\n  subject?: SubjectIconName\n  title?: React.ReactNode\n  eyebrow?: React.ReactNode\n  /** One large statement or formula, set like a poster. */\n  feature?: React.ReactNode\n}) {\n  return (\n    <article\n      data-slot=\"summary-card\"\n      data-subject={subject}\n      className={cn(\n        \"material-ink relative isolate overflow-hidden rounded-xs\",\n        className\n      )}\n      {...props}\n    >\n      {subject ? (\n        <div\n          aria-hidden=\"true\"\n          className=\"absolute inset-x-0 top-0 -z-10 h-56 mask-b-from-10%\"\n        >\n          <div className=\"subject-pattern absolute inset-0\" />\n        </div>\n      ) : null}\n      <CropMarks registration />\n      <div className=\"relative px-7 pt-14 pb-10 sm:px-12 sm:pt-20 sm:pb-14\">\n        {eyebrow ? (\n          <p className=\"font-ui text-caption font-medium tracking-[0.18em] text-muted-foreground uppercase\">\n            {eyebrow}\n          </p>\n        ) : null}\n        <h3 className=\"mt-3 font-display text-display-l italic\">{title}</h3>\n        {feature ? (\n          <div className=\"mt-8 border-y border-rule py-8 text-center\">\n            {feature}\n          </div>\n        ) : null}\n        <div className=\"mt-8 [&_li]:border-t [&_li]:border-rule [&_li]:py-4 [&_li]:text-body-l [&_li:first-child]:border-t-0\">\n          {children}\n        </div>\n      </div>\n    </article>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

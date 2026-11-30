@@ -1,0 +1,206 @@
+/*
+ * Atlas: Ink & Paper.
+ *
+ * Zero hue. Only a 14-step neutral scale with a barely perceptible warm bias
+ * (OKLCH chroma ≤ 0.006 at hue ≈ 75°: paper, not concrete). Richness comes
+ * from tonal range, materials, texture, pattern, halftone, inversion, rules
+ * and scale contrast, never from colour. scripts/check-neutral.ts fails the
+ * build on any colour outside this envelope.
+ *
+ * Variable names follow shadcn/ui, so every shadcn primitive follows.
+ * Source of truth for public/tokens/atlas.css and registry.json.
+ */
+
+:root {
+  /* Neutral scale */
+  --gray-0: #fdfaf7;
+  --gray-50: #f6f4f1;
+  --gray-100: #efece9;
+  --gray-150: #e6e3e0;
+  --gray-200: #dbd9d6;
+  --gray-300: #c2c0be;
+  --gray-400: #a4a3a0;
+  --gray-500: #878683;
+  --gray-600: #6d6b69;
+  --gray-700: #535251;
+  --gray-800: #3d3c3a;
+  --gray-900: #272625;
+  --gray-950: #1a1918;
+  --gray-1000: #0f0e0d;
+
+  /* Materials. Fixed in both modes: paper is always paper. */
+  --paper: var(--gray-0);
+  --chalk: var(--gray-150);
+  --graphite: var(--gray-800);
+  --ink: var(--gray-1000);
+  --on-paper: var(--gray-1000);
+  --on-paper-muted: var(--gray-700);
+  --on-chalk: var(--gray-1000);
+  --on-chalk-muted: var(--gray-700);
+  --on-graphite: var(--gray-0);
+  --on-graphite-muted: var(--gray-300);
+  --on-ink: var(--gray-0);
+  --on-ink-muted: var(--gray-400);
+  /* Tone-on-tone pattern ink for each material. */
+  --pattern-on-paper: var(--gray-200);
+  --pattern-on-chalk: var(--gray-300);
+  --pattern-on-graphite: var(--gray-700);
+  --pattern-on-ink: var(--gray-800);
+
+  /* Radius: editorial elements are nearly square; controls max 8px. */
+  --radius: 0.375rem;
+  --radius-editorial: 2px;
+
+  /* Typography. Each stack tries the next/font variable first. */
+  --font-display:
+    var(--font-instrument-serif, "Instrument Serif"), ui-serif, Georgia, serif;
+  --font-text:
+    var(--font-atkinson-hyperlegible-next, "Atkinson Hyperlegible Next"),
+    ui-sans-serif, system-ui, sans-serif;
+  --font-ui: var(--font-geist, "Geist"), ui-sans-serif, system-ui, sans-serif;
+  --font-formula:
+    var(--font-jetbrains-mono, "JetBrains Mono"), ui-monospace, monospace;
+  --font-arabic:
+    var(--font-ibm-plex-sans-arabic, "IBM Plex Sans Arabic"), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* Type scale: fluid from 390px to 1440px; the max is the desktop size. */
+  --text-display-2xl: clamp(4.75rem, 2.8rem + 8vw, 10rem);
+  --text-display-2xl-leading: 0.85;
+  --text-display-2xl-tracking: -0.03em;
+  --text-display-xl: clamp(3.75rem, 2.5429rem + 4.9524vw, 7rem);
+  --text-display-xl-leading: 0.9;
+  --text-display-xl-tracking: -0.025em;
+  --text-display-l: clamp(2.75rem, 2.1rem + 2.6667vw, 4.5rem);
+  --text-display-l-leading: 0.95;
+  --text-display-l-tracking: -0.02em;
+  --text-title-1: clamp(2.125rem, 1.8rem + 1.3333vw, 3rem);
+  --text-title-1-leading: 1.05;
+  --text-title-1-tracking: -0.01em;
+  --text-title-2: clamp(1.6875rem, 1.525rem + 0.6667vw, 2.125rem);
+  --text-title-2-leading: 1.15;
+  --text-title-3: clamp(1.3125rem, 1.2429rem + 0.2857vw, 1.5rem);
+  --text-title-3-leading: 1.25;
+  --text-body-l: clamp(1.125rem, 1.1018rem + 0.0952vw, 1.1875rem);
+  --text-body-l-leading: 1.6;
+  --text-body: 1.0625rem;
+  --text-body-leading: 1.6;
+  --text-formula: clamp(1.375rem, 1.3286rem + 0.1905vw, 1.5rem);
+  --text-formula-leading: 1.4;
+  --text-ui: 0.9375rem;
+  --text-ui-leading: 1.4;
+  --text-caption: 0.8125rem;
+  --text-caption-leading: 1.45;
+  --text-caption-tracking: 0.02em;
+  --measure: 64ch;
+
+  /* Motion: one signature, the ink draw. */
+  --motion-duration: 180ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-draw: 640ms;
+
+  /*
+   * Paper grain: fractal noise turned into transparent specks, used as a
+   * background image on surfaces (no fixed overlay, no blend mode). Dark
+   * specks on light surfaces, light specks on dark ones.
+   */
+  --grain-on-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.1 0 0 0 .1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-on-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Paper mode (default): page = paper, text = ink. */
+:root,
+[data-mode="paper"] {
+  --background: var(--gray-0);
+  --foreground: var(--gray-1000);
+  --card: var(--gray-50);
+  --card-foreground: var(--gray-1000);
+  --popover: var(--gray-0);
+  --popover-foreground: var(--gray-1000);
+  --primary: var(--gray-1000);
+  --primary-foreground: var(--gray-0);
+  --secondary: var(--gray-150);
+  --secondary-foreground: var(--gray-1000);
+  --muted: var(--gray-150);
+  --muted-foreground: var(--gray-700);
+  --accent: var(--gray-100);
+  --accent-foreground: var(--gray-1000);
+  --destructive: var(--gray-1000);
+  --border: var(--gray-200);
+  --rule: var(--gray-300);
+  --input: var(--gray-600);
+  --ring: var(--gray-1000);
+  --pattern: var(--pattern-on-paper);
+  --edge: var(--gray-0);
+  --grain: var(--grain-on-light);
+  color-scheme: light;
+}
+
+/* Ink mode: page = ink, text = paper. Inversion flips with it. */
+[data-mode="ink"] {
+  --background: var(--gray-1000);
+  --foreground: var(--gray-0);
+  --card: var(--gray-950);
+  --card-foreground: var(--gray-0);
+  --popover: var(--gray-950);
+  --popover-foreground: var(--gray-0);
+  --primary: var(--gray-0);
+  --primary-foreground: var(--gray-1000);
+  --secondary: var(--gray-900);
+  --secondary-foreground: var(--gray-0);
+  --muted: var(--gray-900);
+  --muted-foreground: var(--gray-400);
+  --accent: var(--gray-900);
+  --accent-foreground: var(--gray-0);
+  --destructive: var(--gray-0);
+  --border: var(--gray-900);
+  --rule: var(--gray-800);
+  --input: var(--gray-500);
+  --ring: var(--gray-0);
+  --pattern: var(--pattern-on-ink);
+  --edge: var(--gray-800);
+  --grain: var(--grain-on-dark);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="paper"]) {
+    --background: var(--gray-1000);
+    --foreground: var(--gray-0);
+    --card: var(--gray-950);
+    --card-foreground: var(--gray-0);
+    --popover: var(--gray-950);
+    --popover-foreground: var(--gray-0);
+    --primary: var(--gray-0);
+    --primary-foreground: var(--gray-1000);
+    --secondary: var(--gray-900);
+    --secondary-foreground: var(--gray-0);
+    --muted: var(--gray-900);
+    --muted-foreground: var(--gray-400);
+    --accent: var(--gray-900);
+    --accent-foreground: var(--gray-0);
+    --destructive: var(--gray-0);
+    --border: var(--gray-900);
+    --rule: var(--gray-800);
+    --input: var(--gray-500);
+    --ring: var(--gray-0);
+    --pattern: var(--pattern-on-ink);
+    --edge: var(--gray-800);
+    --grain: var(--grain-on-dark);
+    color-scheme: dark;
+  }
+}
+
+/* Arabic: IBM Plex Sans Arabic in every role. */
+:lang(ar) {
+  --font-display: var(--font-arabic);
+  --font-text: var(--font-arabic);
+  --font-ui: var(--font-arabic);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+    --motion-draw: 0ms;
+  }
+}

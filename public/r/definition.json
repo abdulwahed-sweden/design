@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "definition",
+  "title": "Definition",
+  "description": "A definition in a ruled box.",
+  "registryDependencies": [
+    "utils",
+    "https://abdulwahed-sweden.github.io/design/r/atlas-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/definition.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** A definition in a ruled box: double rule above, hairline below. */\nexport function Definition({\n  term,\n  label = \"Definition\",\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"aside\">, \"title\"> & {\n  term: React.ReactNode\n  label?: string\n}) {\n  return (\n    <aside\n      data-slot=\"definition\"\n      className={cn(\n        \"border-t-[3px] border-b border-double border-foreground py-6\",\n        className\n      )}\n      {...props}\n    >\n      <p className=\"font-ui text-caption font-medium tracking-[0.18em] text-muted-foreground uppercase\">\n        {label}\n      </p>\n      <p className=\"mt-3 font-display text-title-2 font-normal\">{term}</p>\n      <div className=\"mt-3 max-w-measure text-body-l\">{children}</div>\n    </aside>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

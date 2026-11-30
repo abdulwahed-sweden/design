@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "atlas-font-instrument-serif",
+  "title": "Atlas font: Instrument Serif",
+  "description": "Instrument Serif for display: covers, titles, giant numerals. Sets --font-instrument-serif, which the Atlas font stacks read.",
+  "type": "registry:font",
+  "font": {
+    "family": "Instrument Serif",
+    "provider": "google",
+    "import": "Instrument_Serif",
+    "variable": "--font-instrument-serif",
+    "weight": [
+      "400"
+    ],
+    "subsets": [
+      "latin",
+      "latin-ext"
+    ],
+    "dependency": "@fontsource/instrument-serif"
+  }
+}

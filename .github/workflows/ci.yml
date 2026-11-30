@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm check
+
+      - run: pnpm build
+
+      # Zero hue: no colour literal with chroma above the paper bias.
+      - run: pnpm check:neutral
+
+      - run: pnpm registry:build
+
+      - name: Generated files are up to date
+        run: |
+          git status --porcelain
+          git diff --exit-code -- public registry registry.json
+          test -z "$(git status --porcelain -- public registry registry.json)"

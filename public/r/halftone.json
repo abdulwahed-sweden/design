@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "halftone",
+  "title": "Halftone",
+  "description": "Halftone field: tone drawn as dots of varying size, in currentColor.",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/atlas/graphics/halftone.tsx",
+      "content": "import * as React from \"react\"\n\nexport type HalftoneProps = Omit<React.SVGProps<SVGSVGElement>, \"children\"> & {\n  width: number\n  height: number\n  /** Ink coverage at a point, 0–1. u and v run 0–1 across the box. */\n  tone: (u: number, v: number) => number\n  /** Distance between dot centres, in px. */\n  step?: number\n  /** Rotate the dot grid like a print screen (degrees). */\n  angle?: number\n}\n\n/**\n * A halftone field: gradients made of dots of varying size, never smooth\n * fades. Dots are drawn in currentColor, so the tone follows the material.\n */\nexport function Halftone({\n  width,\n  height,\n  tone,\n  step = 8,\n  angle = 0,\n  ...props\n}: HalftoneProps) {\n  const dots: React.ReactNode[] = []\n  const rad = (angle * Math.PI) / 180\n  const cos = Math.cos(rad)\n  const sin = Math.sin(rad)\n  const reach = Math.hypot(width, height)\n  for (let gy = -reach; gy < reach; gy += step) {\n    for (let gx = -reach; gx < reach; gx += step) {\n      const x = width / 2 + gx * cos - gy * sin\n      const y = height / 2 + gx * sin + gy * cos\n      if (x < -step || y < -step || x > width + step || y > height + step)\n        continue\n      const coverage = Math.min(1, Math.max(0, tone(x / width, y / height)))\n      if (coverage < 0.02) continue\n      // Dot area proportional to coverage; capped so neighbours just touch.\n      const r = Math.min(step * 0.62, step * Math.sqrt(coverage / Math.PI))\n      dots.push(\n        <circle\n          key={`${gx}:${gy}`}\n          cx={x.toFixed(1)}\n          cy={y.toFixed(1)}\n          r={r.toFixed(2)}\n        />\n      )\n    }\n  }\n  return (\n    <svg\n      viewBox={`0 0 ${width} ${height}`}\n      width={width}\n      height={height}\n      fill=\"currentColor\"\n      aria-hidden=\"true\"\n      focusable=\"false\"\n      {...props}\n    >\n      {dots}\n    </svg>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@import "../registry/atlas/tokens/foundation.css";
+@import "../registry/atlas/patterns/patterns.css";
+@import "../registry/atlas/theme/base.css" layer(base);
+@import "../registry/atlas/theme/tailwind.css";
+
+@source "../registry";
+
+@custom-variant dark (&:where([data-mode="ink"], [data-mode="ink"] *));

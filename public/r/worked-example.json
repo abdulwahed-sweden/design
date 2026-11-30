@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "worked-example",
+  "title": "Worked example",
+  "description": "Problem, steps numbered in the margin, answer under a double rule.",
+  "registryDependencies": [
+    "utils",
+    "https://abdulwahed-sweden.github.io/design/r/formula.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/worked-example.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * A worked example: the problem, then steps numbered in the margin, then\n * the answer under a double rule.\n */\nexport function WorkedExample({\n  problem,\n  steps,\n  answer,\n  label = \"Exempel\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  problem: React.ReactNode\n  steps: React.ReactNode[]\n  answer: React.ReactNode\n  label?: string\n}) {\n  return (\n    <div\n      data-slot=\"worked-example\"\n      className={cn(\"max-w-3xl\", className)}\n      {...props}\n    >\n      <p className=\"font-ui text-caption font-medium tracking-[0.18em] text-muted-foreground uppercase\">\n        {label}\n      </p>\n      <div className=\"mt-3 text-title-3 font-bold\">{problem}</div>\n      <ol className=\"mt-8\">\n        {steps.map((step, index) => (\n          <li\n            key={index}\n            className=\"grid grid-cols-[3rem_1fr] gap-4 border-t border-rule py-5 sm:grid-cols-[4.5rem_1fr]\"\n          >\n            <span\n              aria-hidden=\"true\"\n              className=\"font-display text-title-1 leading-none text-muted-foreground tabular-nums\"\n            >\n              {index + 1}\n            </span>\n            <div className=\"min-w-0 text-body-l\">{step}</div>\n          </li>\n        ))}\n      </ol>\n      <div className=\"grid grid-cols-[3rem_1fr] gap-4 border-t-[3px] border-double border-foreground pt-5 sm:grid-cols-[4.5rem_1fr]\">\n        <span className=\"pt-1.5 font-ui text-caption font-semibold tracking-[0.18em] uppercase\">\n          Svar\n        </span>\n        <div className=\"text-body-l font-bold\">{answer}</div>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

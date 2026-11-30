@@ -1,0 +1,427 @@
+/*
+ * Atlas base: element defaults, materials, texture and motion.
+ * Plain CSS, shared by the standalone bundle and the Tailwind theme.
+ */
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--text-body-leading);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-image: var(--grain);
+  background-size: 240px 240px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h4,
+h5,
+h6 {
+  font-family: var(--font-text);
+  font-weight: 700;
+}
+
+button,
+input,
+select,
+textarea,
+label {
+  font-family: var(--font-ui);
+}
+
+/* Re-apply the stack where Arabic starts; font-family inherits as a computed value. */
+[lang|="ar"] {
+  font-family: var(--font-text);
+}
+
+/* Arabic has no serif display face here: display and titles carry weight instead. */
+:lang(ar)
+  :is(
+    h1,
+    h2,
+    h3,
+    .font-display,
+    .text-display-2xl,
+    .text-display-xl,
+    .text-display-l,
+    .text-title-1
+  ) {
+  font-weight: 600;
+}
+
+:lang(ar) :is(.text-title-2, .text-title-3) {
+  font-weight: 700;
+}
+
+/* Inline code never breaks mid-token. */
+:not(pre) > code {
+  white-space: nowrap;
+  hyphens: none;
+}
+
+img,
+video {
+  filter: grayscale(1);
+}
+
+::selection {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+/*
+ * Materials. Each one defines the full semantic set, so text, cards, rules,
+ * inputs and inversion inside it stay correct. Graphite and ink are the same
+ * in both modes; paper and chalk turn into their dark equivalents in ink
+ * mode (raised surfaces get lighter, never darker).
+ */
+.material-paper {
+  --background: var(--gray-0);
+  --foreground: var(--gray-1000);
+  --card: var(--gray-50);
+  --card-foreground: var(--gray-1000);
+  --popover: var(--gray-50);
+  --popover-foreground: var(--gray-1000);
+  --muted: var(--gray-150);
+  --muted-foreground: var(--gray-700);
+  --secondary: var(--gray-150);
+  --secondary-foreground: var(--gray-1000);
+  --accent: var(--gray-100);
+  --accent-foreground: var(--gray-1000);
+  --destructive: var(--gray-1000);
+  --border: var(--gray-200);
+  --rule: var(--gray-300);
+  --input: var(--gray-600);
+  --ring: var(--gray-1000);
+  --primary: var(--gray-1000);
+  --primary-foreground: var(--gray-0);
+  --pattern: var(--pattern-on-paper);
+  --edge: var(--gray-0);
+  --grain: var(--grain-on-light);
+  background-color: var(--gray-0);
+  color: var(--gray-1000);
+  color-scheme: light;
+}
+
+.material-chalk {
+  --background: var(--gray-150);
+  --foreground: var(--gray-1000);
+  --card: var(--gray-50);
+  --card-foreground: var(--gray-1000);
+  --popover: var(--gray-50);
+  --popover-foreground: var(--gray-1000);
+  --muted: var(--gray-200);
+  --muted-foreground: var(--gray-700);
+  --secondary: var(--gray-200);
+  --secondary-foreground: var(--gray-1000);
+  --accent: var(--gray-100);
+  --accent-foreground: var(--gray-1000);
+  --destructive: var(--gray-1000);
+  --border: var(--gray-300);
+  --rule: var(--gray-400);
+  --input: var(--gray-600);
+  --ring: var(--gray-1000);
+  --primary: var(--gray-1000);
+  --primary-foreground: var(--gray-0);
+  --pattern: var(--pattern-on-chalk);
+  --edge: var(--gray-50);
+  --grain: var(--grain-on-light);
+  background-color: var(--gray-150);
+  color: var(--gray-1000);
+  color-scheme: light;
+}
+
+.material-graphite {
+  --background: var(--gray-800);
+  --foreground: var(--gray-0);
+  --card: var(--gray-900);
+  --card-foreground: var(--gray-0);
+  --popover: var(--gray-900);
+  --popover-foreground: var(--gray-0);
+  --muted: var(--gray-900);
+  --muted-foreground: var(--gray-300);
+  --secondary: var(--gray-900);
+  --secondary-foreground: var(--gray-0);
+  --accent: var(--gray-700);
+  --accent-foreground: var(--gray-0);
+  --destructive: var(--gray-0);
+  --border: var(--gray-700);
+  --rule: var(--gray-600);
+  --input: var(--gray-400);
+  --ring: var(--gray-0);
+  --primary: var(--gray-0);
+  --primary-foreground: var(--gray-1000);
+  --pattern: var(--pattern-on-graphite);
+  --edge: var(--gray-700);
+  --grain: var(--grain-on-dark);
+  background-color: var(--gray-800);
+  color: var(--gray-0);
+  color-scheme: dark;
+}
+
+.material-ink {
+  --background: var(--gray-1000);
+  --foreground: var(--gray-0);
+  --card: var(--gray-950);
+  --card-foreground: var(--gray-0);
+  --popover: var(--gray-950);
+  --popover-foreground: var(--gray-0);
+  --muted: var(--gray-900);
+  --muted-foreground: var(--gray-400);
+  --secondary: var(--gray-900);
+  --secondary-foreground: var(--gray-0);
+  --accent: var(--gray-900);
+  --accent-foreground: var(--gray-0);
+  --destructive: var(--gray-0);
+  --border: var(--gray-900);
+  --rule: var(--gray-800);
+  --input: var(--gray-500);
+  --ring: var(--gray-0);
+  --primary: var(--gray-0);
+  --primary-foreground: var(--gray-1000);
+  --pattern: var(--pattern-on-ink);
+  --edge: var(--gray-800);
+  --grain: var(--grain-on-dark);
+  background-color: var(--gray-1000);
+  color: var(--gray-0);
+  color-scheme: dark;
+}
+
+[data-mode="ink"] .material-paper {
+  --background: var(--gray-1000);
+  --foreground: var(--gray-0);
+  --card: var(--gray-950);
+  --card-foreground: var(--gray-0);
+  --popover: var(--gray-950);
+  --popover-foreground: var(--gray-0);
+  --muted: var(--gray-900);
+  --muted-foreground: var(--gray-400);
+  --secondary: var(--gray-900);
+  --secondary-foreground: var(--gray-0);
+  --accent: var(--gray-900);
+  --accent-foreground: var(--gray-0);
+  --destructive: var(--gray-0);
+  --border: var(--gray-900);
+  --rule: var(--gray-800);
+  --input: var(--gray-500);
+  --ring: var(--gray-0);
+  --primary: var(--gray-0);
+  --primary-foreground: var(--gray-1000);
+  --pattern: var(--pattern-on-ink);
+  --edge: var(--gray-800);
+  --grain: var(--grain-on-dark);
+  background-color: var(--gray-1000);
+  color: var(--gray-0);
+  color-scheme: dark;
+}
+
+[data-mode="ink"] .material-chalk {
+  --background: var(--gray-950);
+  --foreground: var(--gray-0);
+  --card: var(--gray-900);
+  --card-foreground: var(--gray-0);
+  --popover: var(--gray-900);
+  --popover-foreground: var(--gray-0);
+  --muted: var(--gray-900);
+  --muted-foreground: var(--gray-400);
+  --secondary: var(--gray-900);
+  --secondary-foreground: var(--gray-0);
+  --accent: var(--gray-900);
+  --accent-foreground: var(--gray-0);
+  --destructive: var(--gray-0);
+  --border: var(--gray-800);
+  --rule: var(--gray-800);
+  --input: var(--gray-500);
+  --ring: var(--gray-0);
+  --primary: var(--gray-0);
+  --primary-foreground: var(--gray-1000);
+  --pattern: var(--pattern-on-ink);
+  --edge: var(--gray-800);
+  --grain: var(--grain-on-dark);
+  background-color: var(--gray-950);
+  color: var(--gray-0);
+  color-scheme: dark;
+}
+
+/* An ink slab on an ink page is lifted one step, so it still reads as a slab. */
+[data-mode="ink"] .material-ink {
+  --background: var(--gray-950);
+  --card: var(--gray-900);
+  --muted: var(--gray-900);
+  --edge: var(--gray-800);
+  background-color: var(--gray-950);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="paper"]) .material-paper {
+    --background: var(--gray-1000);
+    --foreground: var(--gray-0);
+    --card: var(--gray-950);
+    --card-foreground: var(--gray-0);
+    --popover: var(--gray-950);
+    --popover-foreground: var(--gray-0);
+    --muted: var(--gray-900);
+    --muted-foreground: var(--gray-400);
+    --secondary: var(--gray-900);
+    --secondary-foreground: var(--gray-0);
+    --accent: var(--gray-900);
+    --accent-foreground: var(--gray-0);
+    --destructive: var(--gray-0);
+    --border: var(--gray-900);
+    --rule: var(--gray-800);
+    --input: var(--gray-500);
+    --ring: var(--gray-0);
+    --primary: var(--gray-0);
+    --primary-foreground: var(--gray-1000);
+    --pattern: var(--pattern-on-ink);
+    --edge: var(--gray-800);
+    --grain: var(--grain-on-dark);
+    background-color: var(--gray-1000);
+    color: var(--gray-0);
+    color-scheme: dark;
+  }
+
+  :root:not([data-mode="paper"]) .material-ink {
+    --background: var(--gray-950);
+    --card: var(--gray-900);
+    --muted: var(--gray-900);
+    --edge: var(--gray-800);
+    background-color: var(--gray-950);
+  }
+
+  :root:not([data-mode="paper"]) .material-chalk {
+    --background: var(--gray-950);
+    --foreground: var(--gray-0);
+    --card: var(--gray-900);
+    --card-foreground: var(--gray-0);
+    --popover: var(--gray-900);
+    --popover-foreground: var(--gray-0);
+    --muted: var(--gray-900);
+    --muted-foreground: var(--gray-400);
+    --secondary: var(--gray-900);
+    --secondary-foreground: var(--gray-0);
+    --accent: var(--gray-900);
+    --accent-foreground: var(--gray-0);
+    --destructive: var(--gray-0);
+    --border: var(--gray-800);
+    --rule: var(--gray-800);
+    --input: var(--gray-500);
+    --ring: var(--gray-0);
+    --primary: var(--gray-0);
+    --primary-foreground: var(--gray-1000);
+    --pattern: var(--pattern-on-ink);
+    --edge: var(--gray-800);
+    --grain: var(--grain-on-dark);
+    background-color: var(--gray-950);
+    color: var(--gray-0);
+    color-scheme: dark;
+  }
+}
+
+/* Every material carries its own grain as a background image. */
+.material-paper,
+.material-chalk,
+.material-graphite,
+.material-ink {
+  background-image: var(--grain);
+  background-size: 240px 240px;
+}
+
+/* Depth by tone: a 1px lighter top edge instead of a shadow. */
+.edge-top {
+  box-shadow: inset 0 1px 0 var(--edge);
+}
+
+/* Letterpress: debossed on paper, embossed on ink. */
+.letterpress {
+  text-shadow: 0 1px 0 var(--edge);
+}
+
+.material-ink .letterpress,
+.material-graphite .letterpress {
+  text-shadow: 0 -1px 0 var(--gray-1000);
+}
+
+/* Outlined knockout numerals and display words. */
+.numeral-outline {
+  font-family: var(--font-display);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+  paint-order: stroke fill;
+  font-variant-numeric: lining-nums;
+}
+
+/* The signature motion: rules and underlines draw in with ink. */
+@keyframes atlas-ink-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes atlas-ink-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes atlas-ink-wipe-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.ink-draw {
+  transform-origin: 0 50%;
+  animation: atlas-ink-draw var(--motion-draw) var(--motion-ease) both;
+}
+
+.ink-draw:dir(rtl) {
+  transform-origin: 100% 50%;
+}
+
+.ink-wipe {
+  animation: atlas-ink-wipe var(--motion-draw) var(--motion-ease) both;
+}
+
+.ink-wipe:dir(rtl) {
+  animation-name: atlas-ink-wipe-rtl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print, (prefers-reduced-data: reduce) {
+  body,
+  .material-paper,
+  .material-chalk,
+  .material-graphite,
+  .material-ink {
+    background-image: none;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "formula",
+  "title": "Formula",
+  "description": "<Formula> and <Fraction>: notation in JetBrains Mono, always left-to-right.",
+  "registryDependencies": [
+    "utils",
+    "https://abdulwahed-sweden.github.io/design/r/atlas-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/formula.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * Mathematical notation in JetBrains Mono, at formula size (min 22px).\n * Always left-to-right, also inside right-to-left text.\n */\nexport function Formula({\n  block = false,\n  className,\n  ...props\n}: React.ComponentProps<\"span\"> & { block?: boolean }) {\n  return (\n    <span\n      dir=\"ltr\"\n      data-slot=\"formula\"\n      className={cn(\n        \"font-formula text-formula font-medium tabular-nums [unicode-bidi:isolate]\",\n        block ? \"block\" : \"inline-block\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\n/** A stacked fraction. Screen readers get \"n/d\" (or `label`). */\nexport function Fraction({\n  numerator,\n  denominator,\n  label,\n  className,\n}: {\n  numerator: React.ReactNode\n  denominator: React.ReactNode\n  label?: string\n  className?: string\n}) {\n  return (\n    <span\n      className={cn(\n        \"inline-flex flex-col items-center px-[0.15em] align-middle leading-none\",\n        className\n      )}\n    >\n      <span className=\"sr-only\">{label ?? `${numerator}/${denominator}`}</span>\n      <span aria-hidden=\"true\" className=\"px-[0.1em] pb-[0.12em]\">\n        {numerator}\n      </span>\n      <span\n        aria-hidden=\"true\"\n        className=\"w-full border-t-[0.09em] border-current px-[0.1em] pt-[0.12em] text-center\"\n      >\n        {denominator}\n      </span>\n    </span>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

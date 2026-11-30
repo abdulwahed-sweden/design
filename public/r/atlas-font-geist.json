@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "atlas-font-geist",
+  "title": "Atlas font: Geist",
+  "description": "Geist for UI: buttons, labels, navigation, metadata. Sets --font-geist, which the Atlas font stacks read.",
+  "type": "registry:font",
+  "font": {
+    "family": "Geist Variable",
+    "provider": "google",
+    "import": "Geist",
+    "variable": "--font-geist",
+    "weight": [
+      "400",
+      "500",
+      "600"
+    ],
+    "subsets": [
+      "latin",
+      "latin-ext"
+    ],
+    "dependency": "@fontsource-variable/geist"
+  }
+}

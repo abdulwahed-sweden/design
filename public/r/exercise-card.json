@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "exercise-card",
+  "title": "Exercise card",
+  "description": "An exercise with hint and feedback. Correctness is controlled by the caller.",
+  "registryDependencies": [
+    "utils",
+    "button",
+    "https://abdulwahed-sweden.github.io/design/r/feedback.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/exercise-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Feedback } from \"@/registry/atlas/learning/feedback\"\nimport { Button } from \"@/registry/atlas/ui/button\"\n\nexport type ExerciseStatus = \"idle\" | \"correct\" | \"incorrect\"\n\nexport type ExerciseCardProps = Omit<\n  React.ComponentProps<\"form\">,\n  \"onSubmit\"\n> & {\n  /** Position in the set, printed in the margin. */\n  number: number\n  prompt: React.ReactNode\n  /** Controlled by the caller: Atlas never decides what is correct. */\n  status: ExerciseStatus\n  /** Called when the learner checks the answer. */\n  onCheck: () => void\n  hint?: React.ReactNode\n  /** Shown with status \"correct\". */\n  correct?: React.ReactNode\n  /** Shown with status \"incorrect\": explain the misconception. */\n  incorrect?: React.ReactNode\n  checkLabel?: string\n  hintLabel?: string\n}\n\n/**\n * One exercise: prompt, the caller's answer controls (children), a hint the\n * learner can open, and feedback. Presentation only: correctness comes in\n * through `status`.\n */\nexport function ExerciseCard({\n  number,\n  prompt,\n  status,\n  onCheck,\n  hint,\n  correct,\n  incorrect,\n  checkLabel = \"Kontrollera\",\n  hintLabel = \"Ledtråd\",\n  className,\n  children,\n  ...props\n}: ExerciseCardProps) {\n  const [showHint, setShowHint] = React.useState(false)\n  const hintId = React.useId()\n  return (\n    <form\n      data-slot=\"exercise-card\"\n      data-status={status}\n      noValidate\n      onSubmit={(event) => {\n        event.preventDefault()\n        onCheck()\n      }}\n      className={cn(\n        \"edge-top relative grid gap-x-6 gap-y-5 rounded-xs border bg-card p-6 sm:grid-cols-[3.5rem_1fr] sm:p-8\",\n        status === \"correct\" && \"border-foreground\",\n        className\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className={cn(\n          \"font-display text-display-l leading-[0.8]\",\n          status === \"correct\" ? \"\" : \"numeral-outline\"\n        )}\n      >\n        {number}\n      </span>\n      <div className=\"min-w-0 space-y-5\">\n        <div className=\"max-w-measure text-body-l\">{prompt}</div>\n        <div>{children}</div>\n        <div className=\"flex flex-wrap items-center gap-3\">\n          <Button type=\"submit\">{checkLabel}</Button>\n          {hint ? (\n            <Button\n              type=\"button\"\n              variant=\"ghost\"\n              aria-expanded={showHint}\n              aria-controls={hintId}\n              onClick={() => setShowHint((v) => !v)}\n            >\n              {hintLabel}\n            </Button>\n          ) : null}\n        </div>\n        <div id={hintId} hidden={!showHint || !hint}>\n          {hint ? <Feedback kind=\"hint\">{hint}</Feedback> : null}\n        </div>\n        {status === \"correct\" ? (\n          <Feedback kind=\"correct\">{correct}</Feedback>\n        ) : null}\n        {status === \"incorrect\" ? (\n          <Feedback kind=\"incorrect\">{incorrect}</Feedback>\n        ) : null}\n      </div>\n    </form>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

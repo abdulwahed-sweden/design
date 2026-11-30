@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "atlas-font-atkinson-hyperlegible-next",
+  "title": "Atlas font: Atkinson Hyperlegible Next",
+  "description": "Atkinson Hyperlegible Next for text: learning text, explanations, questions. Sets --font-atkinson-hyperlegible-next, which the Atlas font stacks read.",
+  "type": "registry:font",
+  "font": {
+    "family": "Atkinson Hyperlegible Next Variable",
+    "provider": "google",
+    "import": "Atkinson_Hyperlegible_Next",
+    "variable": "--font-atkinson-hyperlegible-next",
+    "weight": [
+      "400",
+      "700"
+    ],
+    "subsets": [
+      "latin",
+      "latin-ext"
+    ],
+    "dependency": "@fontsource-variable/atkinson-hyperlegible-next"
+  }
+}

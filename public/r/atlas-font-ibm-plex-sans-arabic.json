@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "atlas-font-ibm-plex-sans-arabic",
+  "title": "Atlas font: IBM Plex Sans Arabic",
+  "description": "IBM Plex Sans Arabic for Arabic text in every role. Sets --font-ibm-plex-sans-arabic, which the Atlas font stacks read.",
+  "type": "registry:font",
+  "font": {
+    "family": "IBM Plex Sans Arabic",
+    "provider": "google",
+    "import": "IBM_Plex_Sans_Arabic",
+    "variable": "--font-ibm-plex-sans-arabic",
+    "weight": [
+      "400",
+      "500",
+      "600",
+      "700"
+    ],
+    "subsets": [
+      "arabic"
+    ],
+    "dependency": "@fontsource/ibm-plex-sans-arabic"
+  }
+}

@@ -1,0 +1,112 @@
+/*
+ * Exposes Atlas to Tailwind CSS v4. Tailwind's default palette and shadows
+ * are removed: no hue can be used by accident, and depth comes from tone.
+ */
+
+@theme {
+  --color-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+}
+
+@theme inline {
+  --color-gray-0: var(--gray-0);
+  --color-gray-50: var(--gray-50);
+  --color-gray-100: var(--gray-100);
+  --color-gray-150: var(--gray-150);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
+  --color-gray-500: var(--gray-500);
+  --color-gray-600: var(--gray-600);
+  --color-gray-700: var(--gray-700);
+  --color-gray-800: var(--gray-800);
+  --color-gray-900: var(--gray-900);
+  --color-gray-950: var(--gray-950);
+  --color-gray-1000: var(--gray-1000);
+
+  --color-paper: var(--paper);
+  --color-chalk: var(--chalk);
+  --color-graphite: var(--graphite);
+  --color-ink: var(--ink);
+  --color-on-paper: var(--on-paper);
+  --color-on-chalk: var(--on-chalk);
+  --color-on-graphite: var(--on-graphite);
+  --color-on-ink: var(--on-ink);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-rule: var(--rule);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-pattern: var(--pattern);
+
+  --radius-xs: var(--radius-editorial);
+  --radius-sm: 0.25rem;
+  --radius-md: var(--radius);
+  --radius-lg: 0.4375rem;
+  --radius-xl: 0.5rem;
+
+  --font-display: var(--font-display);
+  --font-text: var(--font-text);
+  --font-ui: var(--font-ui);
+  --font-formula: var(--font-formula);
+  --font-sans: var(--font-text);
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-formula);
+
+  --text-display-2xl: var(--text-display-2xl);
+  --text-display-2xl--line-height: var(--text-display-2xl-leading);
+  --text-display-2xl--letter-spacing: var(--text-display-2xl-tracking);
+  --text-display-xl: var(--text-display-xl);
+  --text-display-xl--line-height: var(--text-display-xl-leading);
+  --text-display-xl--letter-spacing: var(--text-display-xl-tracking);
+  --text-display-l: var(--text-display-l);
+  --text-display-l--line-height: var(--text-display-l-leading);
+  --text-display-l--letter-spacing: var(--text-display-l-tracking);
+  --text-title-1: var(--text-title-1);
+  --text-title-1--line-height: var(--text-title-1-leading);
+  --text-title-1--letter-spacing: var(--text-title-1-tracking);
+  --text-title-2: var(--text-title-2);
+  --text-title-2--line-height: var(--text-title-2-leading);
+  --text-title-3: var(--text-title-3);
+  --text-title-3--line-height: var(--text-title-3-leading);
+  --text-body-l: var(--text-body-l);
+  --text-body-l--line-height: var(--text-body-l-leading);
+  --text-body: var(--text-body);
+  --text-body--line-height: var(--text-body-leading);
+  --text-formula: var(--text-formula);
+  --text-formula--line-height: var(--text-formula-leading);
+  --text-ui: var(--text-ui);
+  --text-ui--line-height: var(--text-ui-leading);
+  --text-caption: var(--text-caption);
+  --text-caption--line-height: var(--text-caption-leading);
+  --text-caption--letter-spacing: var(--text-caption-tracking);
+
+  --container-measure: var(--measure);
+
+  --default-transition-duration: var(--motion-duration);
+  --default-transition-timing-function: var(--motion-ease);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+}

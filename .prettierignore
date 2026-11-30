@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+.next/
+node_modules/
+public/r/
+public/tokens/
+registry/atlas/icons/subjects/
+registry/atlas/patterns/

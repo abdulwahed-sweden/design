@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "atlas-font-jetbrains-mono",
+  "title": "Atlas font: JetBrains Mono",
+  "description": "JetBrains Mono for formulas, numbers in exercises, IDs. Sets --font-jetbrains-mono, which the Atlas font stacks read.",
+  "type": "registry:font",
+  "font": {
+    "family": "JetBrains Mono Variable",
+    "provider": "google",
+    "import": "JetBrains_Mono",
+    "variable": "--font-jetbrains-mono",
+    "weight": [
+      "400",
+      "500"
+    ],
+    "subsets": [
+      "latin",
+      "latin-ext"
+    ],
+    "dependency": "@fontsource-variable/jetbrains-mono"
+  }
+}

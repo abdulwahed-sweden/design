@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feedback",
+  "title": "Feedback",
+  "description": "Correct / incorrect / hint without colour: inversion, dashed border, chalk; glyph and words always.",
+  "registryDependencies": [
+    "utils",
+    "https://abdulwahed-sweden.github.io/design/r/atlas-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/feedback.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type FeedbackKind = \"correct\" | \"incorrect\" | \"hint\"\n\nconst defaults: Record<FeedbackKind, { glyph: string; label: string }> = {\n  correct: { glyph: \"✓\", label: \"Rätt\" },\n  incorrect: { glyph: \"✕\", label: \"Inte riktigt\" },\n  hint: { glyph: \"?\", label: \"Ledtråd\" },\n}\n\n/**\n * Feedback without colour. Meaning is carried by shape, glyph AND words:\n * correct = inverted slab + ✓ + \"Rätt\"; incorrect = dashed 2px border + ✕ +\n * \"Inte riktigt\" + the explanation; hint = chalk surface + \"Ledtråd\".\n */\nexport function Feedback({\n  kind,\n  label,\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"div\"> & { kind: FeedbackKind; label?: string }) {\n  const { glyph, label: defaultLabel } = defaults[kind]\n  return (\n    <div\n      data-slot=\"feedback\"\n      data-kind={kind}\n      role={kind === \"hint\" ? undefined : \"status\"}\n      className={cn(\n        \"flex gap-4 rounded-xs p-5\",\n        kind === \"correct\" && \"ink-wipe bg-primary text-primary-foreground\",\n        kind === \"incorrect\" && \"border-2 border-dashed border-foreground\",\n        kind === \"hint\" && \"edge-top bg-muted text-foreground\",\n        className\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className={cn(\n          \"flex size-11 shrink-0 items-center justify-center font-display text-[1.75rem] leading-none\",\n          kind === \"incorrect\" ? \"rounded-full border-2 border-foreground\" : \"\",\n          kind === \"hint\" ? \"rounded-full border border-foreground\" : \"\",\n          kind === \"correct\"\n            ? \"rounded-full border-2 border-primary-foreground\"\n            : \"\"\n        )}\n      >\n        {glyph}\n      </span>\n      <div className=\"min-w-0 pt-1\">\n        <p className=\"font-ui text-ui font-semibold\">{label ?? defaultLabel}</p>\n        {children ? <div className=\"mt-1 text-body-l\">{children}</div> : null}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}
