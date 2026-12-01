@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "learning-map",
+  "title": "LearningComponent: Map",
+  "description": "`map`: description and places, over the geography pattern.",
+  "registryDependencies": [
+    "https://abdulwahed-sweden.github.io/design/r/learning-unit.json",
+    "https://abdulwahed-sweden.github.io/design/r/subject-patterns.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/items/learning-map.tsx",
+      "content": "import { Markdown } from \"@/registry/atlas/learning/markdown\"\nimport type { MapItem } from \"@/registry/atlas/learning/unit-types\"\n\nimport { Eyebrow } from \"@/registry/atlas/learning/items/learning-eyebrow\"\n\n/** `map`: the description carries the map; places are listed as a key. */\nexport function LearningMap({ item }: { item: MapItem }) {\n  return (\n    <figure\n      data-subject=\"geography\"\n      className=\"material-chalk relative isolate overflow-hidden rounded-xs p-7 sm:p-9\"\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"absolute inset-0 -z-10 mask-r-from-0% mask-r-to-60% opacity-60\"\n      >\n        <div className=\"subject-pattern absolute inset-0\" />\n      </div>\n      <Eyebrow>Karta</Eyebrow>\n      {item.asset ? (\n        // eslint-disable-next-line @next/next/no-img-element\n        <img src={item.asset} alt=\"\" className=\"mt-4 w-full rounded-xs\" />\n      ) : null}\n      <figcaption className=\"mt-4\">\n        <Markdown\n          text={item.description}\n          className=\"max-w-measure text-body-l\"\n        />\n      </figcaption>\n      {item.places.length ? (\n        <ul aria-label=\"Platser\" className=\"mt-6 flex flex-wrap gap-2\">\n          {item.places.map((place) => (\n            <li\n              key={place}\n              className=\"rounded-xs border border-foreground px-2.5 py-1 font-ui text-caption font-medium\"\n            >\n              <span aria-hidden=\"true\">⌖ </span>\n              {place}\n            </li>\n          ))}\n        </ul>\n      ) : null}\n    </figure>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

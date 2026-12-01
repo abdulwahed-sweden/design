@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "learning-definition",
+  "title": "LearningComponent: Definition",
+  "description": "`definition`: a term in a ruled box.",
+  "registryDependencies": [
+    "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/items/learning-definition.tsx",
+      "content": "import { Markdown } from \"@/registry/atlas/learning/markdown\"\nimport type { DefinitionItem } from \"@/registry/atlas/learning/unit-types\"\n\nimport { Eyebrow } from \"@/registry/atlas/learning/items/learning-eyebrow\"\n\n/** `definition`: a ruled box, double rule above, hairline below. */\nexport function LearningDefinition({ item }: { item: DefinitionItem }) {\n  return (\n    <aside className=\"border-t-[3px] border-b border-double border-foreground py-6\">\n      <Eyebrow>Definition</Eyebrow>\n      <p className=\"mt-3 font-display text-title-2\">{item.term}</p>\n      <Markdown text={item.body} className=\"mt-3 max-w-measure text-body-l\" />\n    </aside>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

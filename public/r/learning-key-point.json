@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "learning-key-point",
+  "title": "LearningComponent: Key point",
+  "description": "`key_point`: one thing to remember.",
+  "registryDependencies": [
+    "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/items/learning-key-point.tsx",
+      "content": "import { Markdown } from \"@/registry/atlas/learning/markdown\"\nimport type { KeyPointItem } from \"@/registry/atlas/learning/unit-types\"\n\n/** `key_point`: one thing to remember, set large in the margin of a hairline rule. */\nexport function LearningKeyPoint({ item }: { item: KeyPointItem }) {\n  return (\n    <div className=\"flex gap-4 border-s-2 border-foreground ps-5\">\n      <Markdown\n        text={item.body}\n        className=\"max-w-[34ch] font-display text-title-2 italic [&_strong]:font-normal [&_strong]:not-italic\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "learning-comparison",
+  "title": "LearningComponent: Comparison",
+  "description": "`comparison`: an editorial table.",
+  "registryDependencies": [
+    "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/items/learning-comparison.tsx",
+      "content": "import { Markdown } from \"@/registry/atlas/learning/markdown\"\nimport type { ComparisonItem } from \"@/registry/atlas/learning/unit-types\"\n\nimport { Eyebrow } from \"@/registry/atlas/learning/items/learning-eyebrow\"\n\n/** `comparison`: an editorial table; the first column reads as row labels. */\nexport function LearningComparison({ item }: { item: ComparisonItem }) {\n  return (\n    <div>\n      <Eyebrow>Jämförelse</Eyebrow>\n      <div className=\"mt-4 overflow-x-auto\">\n        <table className=\"w-full min-w-[32rem] border-collapse\">\n          <thead>\n            <tr className=\"border-b-2 border-foreground\">\n              {item.columns.map((column, i) => (\n                <th\n                  key={i}\n                  scope=\"col\"\n                  className=\"px-3 py-3 text-start align-bottom font-display text-title-3 font-normal first:ps-0\"\n                >\n                  {column}\n                </th>\n              ))}\n            </tr>\n          </thead>\n          <tbody>\n            {item.rows.map((row, r) => (\n              <tr key={r} className=\"border-b border-rule\">\n                {row.map((cell, c) =>\n                  c === 0 ? (\n                    <th\n                      key={c}\n                      scope=\"row\"\n                      className=\"px-3 py-3 text-start align-top text-body font-bold first:ps-0\"\n                    >\n                      <Markdown text={cell} inline />\n                    </th>\n                  ) : (\n                    <td key={c} className=\"px-3 py-3 align-top text-body\">\n                      <Markdown text={cell} />\n                    </td>\n                  )\n                )}\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "learning-experiment",
+  "title": "LearningComponent: Experiment",
+  "description": "`experiment`: materials, steps, safety, what to observe.",
+  "registryDependencies": [
+    "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/items/learning-experiment.tsx",
+      "content": "import { Markdown } from \"@/registry/atlas/learning/markdown\"\nimport type { ExperimentItem } from \"@/registry/atlas/learning/unit-types\"\n\nimport { Eyebrow } from \"@/registry/atlas/learning/items/learning-eyebrow\"\n\n/** `experiment`: materials, numbered steps, a safety note (dashed), what to observe (inverted). */\nexport function LearningExperiment({ item }: { item: ExperimentItem }) {\n  return (\n    <article className=\"edge-top rounded-xs border bg-card p-6 sm:p-9\">\n      <Eyebrow>Experiment</Eyebrow>\n      <div className=\"mt-6 grid gap-10 lg:grid-cols-[16rem_1fr]\">\n        <div>\n          <h4 className=\"font-ui text-ui font-semibold\">Material</h4>\n          <ul className=\"mt-3\">\n            {item.materials.map((m) => (\n              <li\n                key={m}\n                className=\"flex gap-3 border-t border-rule py-2 text-body\"\n              >\n                <span aria-hidden=\"true\" className=\"font-formula\">\n                  □\n                </span>\n                {m}\n              </li>\n            ))}\n          </ul>\n        </div>\n        <div>\n          <h4 className=\"font-ui text-ui font-semibold\">Gör så här</h4>\n          <ol className=\"mt-3\">\n            {item.steps.map((step, i) => (\n              <li\n                key={i}\n                className=\"grid grid-cols-[2.5rem_1fr] gap-3 border-t border-rule py-3\"\n              >\n                <span\n                  aria-hidden=\"true\"\n                  className=\"font-display text-title-2 leading-none text-muted-foreground\"\n                >\n                  {i + 1}\n                </span>\n                <Markdown text={step} className=\"text-body-l\" />\n              </li>\n            ))}\n          </ol>\n        </div>\n      </div>\n      {item.safety ? (\n        <div\n          role=\"note\"\n          className=\"mt-8 flex gap-4 rounded-xs border-2 border-dashed border-foreground p-4\"\n        >\n          <span\n            aria-hidden=\"true\"\n            className=\"font-display text-title-2 leading-none\"\n          >\n            !\n          </span>\n          <div>\n            <p className=\"font-ui text-ui font-semibold\">Säkerhet</p>\n            <Markdown text={item.safety} className=\"mt-1 text-body\" />\n          </div>\n        </div>\n      ) : null}\n      <div className=\"mt-4 rounded-xs bg-primary p-5 text-primary-foreground\">\n        <p className=\"font-ui text-ui font-semibold\">Titta efter</p>\n        <Markdown text={item.observe} className=\"mt-1 text-body-l\" />\n      </div>\n    </article>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

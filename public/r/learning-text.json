@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "learning-text",
+  "title": "LearningComponent: Text",
+  "description": "`text`: learning prose.",
+  "registryDependencies": [
+    "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/items/learning-text.tsx",
+      "content": "import { Markdown } from \"@/registry/atlas/learning/markdown\"\nimport type { TextItem } from \"@/registry/atlas/learning/unit-types\"\n\n/** `text`: learning prose at learning size, within the reading measure. */\nexport function LearningText({ item }: { item: TextItem }) {\n  return <Markdown text={item.body} className=\"max-w-measure text-body-l\" />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

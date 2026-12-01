@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "learning-figure",
+  "title": "LearningComponent: Figure",
+  "description": "`figure`: the text description is the figure; optional grayscale asset.",
+  "registryDependencies": [
+    "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/items/learning-figure.tsx",
+      "content": "import { Markdown } from \"@/registry/atlas/learning/markdown\"\nimport type { FigureItem } from \"@/registry/atlas/learning/unit-types\"\n\nimport { Eyebrow } from \"@/registry/atlas/learning/items/learning-eyebrow\"\n\n/**\n * `figure`: the text description is the figure. An optional asset is shown\n * in grayscale above it; without one, the description stands on an\n * engraved plate.\n */\nexport function LearningFigure({\n  item,\n  label = \"Bild\",\n}: {\n  item: FigureItem\n  label?: string\n}) {\n  return (\n    <figure className=\"material-graphite relative rounded-xs p-7 sm:p-9\">\n      <span\n        aria-hidden=\"true\"\n        className=\"absolute inset-3 border border-current opacity-20\"\n      />\n      <Eyebrow>{label}</Eyebrow>\n      {item.asset ? (\n        // eslint-disable-next-line @next/next/no-img-element\n        <img src={item.asset} alt=\"\" className=\"mt-4 w-full rounded-xs\" />\n      ) : null}\n      <figcaption className=\"mt-4\">\n        <Markdown\n          text={item.description}\n          className=\"max-w-measure text-body-l\"\n        />\n      </figcaption>\n    </figure>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

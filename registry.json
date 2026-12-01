@@ -849,6 +849,10 @@
         {
           "path": "registry/atlas/subject/crop-marks.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/atlas/subject/subjects.ts",
+          "type": "registry:component"
         }
       ],
       "registryDependencies": [
@@ -871,38 +875,6 @@
       "registryDependencies": []
     },
     {
-      "name": "formula",
-      "type": "registry:component",
-      "title": "Formula",
-      "description": "<Formula> and <Fraction>: notation in JetBrains Mono, always left-to-right.",
-      "files": [
-        {
-          "path": "registry/atlas/learning/formula.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "utils",
-        "https://abdulwahed-sweden.github.io/design/r/atlas-theme.json"
-      ]
-    },
-    {
-      "name": "definition",
-      "type": "registry:component",
-      "title": "Definition",
-      "description": "A definition in a ruled box.",
-      "files": [
-        {
-          "path": "registry/atlas/learning/definition.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "utils",
-        "https://abdulwahed-sweden.github.io/design/r/atlas-theme.json"
-      ]
-    },
-    {
       "name": "feedback",
       "type": "registry:component",
       "title": "Feedback",
@@ -919,43 +891,10 @@
       ]
     },
     {
-      "name": "exercise-card",
-      "type": "registry:component",
-      "title": "Exercise card",
-      "description": "An exercise with hint and feedback. Correctness is controlled by the caller.",
-      "files": [
-        {
-          "path": "registry/atlas/learning/exercise-card.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "utils",
-        "button",
-        "https://abdulwahed-sweden.github.io/design/r/feedback.json"
-      ]
-    },
-    {
-      "name": "worked-example",
-      "type": "registry:component",
-      "title": "Worked example",
-      "description": "Problem, steps numbered in the margin, answer under a double rule.",
-      "files": [
-        {
-          "path": "registry/atlas/learning/worked-example.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "utils",
-        "https://abdulwahed-sweden.github.io/design/r/formula.json"
-      ]
-    },
-    {
       "name": "stage-shell",
       "type": "registry:component",
       "title": "Stage shell",
-      "description": "StageShell (one Stage of a LearningUnit, giant outlined numeral) and StageRail (sticky 01–07, current stage inverted).",
+      "description": "StageShell (one Stage: giant outlined numeral, Swedish stage name, the question it answers) and StageRail (current stage inverted).",
       "files": [
         {
           "path": "registry/atlas/learning/stage-shell.tsx",
@@ -964,15 +903,11 @@
         {
           "path": "registry/atlas/learning/stage-rail.tsx",
           "type": "registry:component"
-        },
-        {
-          "path": "registry/atlas/learning/stages.ts",
-          "type": "registry:component"
         }
       ],
       "registryDependencies": [
         "utils",
-        "https://abdulwahed-sweden.github.io/design/r/atlas-theme.json"
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
       ]
     },
     {
@@ -990,6 +925,279 @@
         "utils",
         "https://abdulwahed-sweden.github.io/design/r/subject-patterns.json",
         "https://abdulwahed-sweden.github.io/design/r/subject-cover.json"
+      ]
+    },
+    {
+      "name": "learning-unit",
+      "type": "registry:component",
+      "title": "LearningUnit core",
+      "description": "Contract types (generated from the JSON Schema), restricted-Markdown renderer, stages, session-mode table and shared response inputs.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/unit-types.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/atlas/learning/markdown.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/atlas/learning/stages.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/atlas/learning/session-modes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/atlas/learning/items/learning-eyebrow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/atlas/learning/items/learning-response.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://abdulwahed-sweden.github.io/design/r/atlas-theme.json"
+      ]
+    },
+    {
+      "name": "learning-text",
+      "type": "registry:component",
+      "title": "LearningComponent: Text",
+      "description": "`text`: learning prose.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-text.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+      ]
+    },
+    {
+      "name": "learning-definition",
+      "type": "registry:component",
+      "title": "LearningComponent: Definition",
+      "description": "`definition`: a term in a ruled box.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-definition.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+      ]
+    },
+    {
+      "name": "learning-formula",
+      "type": "registry:component",
+      "title": "LearningComponent: Formula",
+      "description": "`formula`: LaTeX via KaTeX (monochrome), `spoken` as the accessible label.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-formula.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "dependencies": ["katex"],
+      "css": {
+        "@import \"katex/dist/katex.min.css\"": {}
+      },
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+      ]
+    },
+    {
+      "name": "learning-figure",
+      "type": "registry:component",
+      "title": "LearningComponent: Figure",
+      "description": "`figure`: the text description is the figure; optional grayscale asset.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-figure.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+      ]
+    },
+    {
+      "name": "learning-timeline",
+      "type": "registry:component",
+      "title": "LearningComponent: Timeline",
+      "description": "`timeline`: dated events on a ruled spine.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-timeline.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+      ]
+    },
+    {
+      "name": "learning-map",
+      "type": "registry:component",
+      "title": "LearningComponent: Map",
+      "description": "`map`: description and places, over the geography pattern.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-map.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json",
+        "https://abdulwahed-sweden.github.io/design/r/subject-patterns.json"
+      ]
+    },
+    {
+      "name": "learning-comparison",
+      "type": "registry:component",
+      "title": "LearningComponent: Comparison",
+      "description": "`comparison`: an editorial table.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-comparison.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+      ]
+    },
+    {
+      "name": "learning-worked-example",
+      "type": "registry:component",
+      "title": "LearningComponent: Worked example",
+      "description": "`worked_example`: steps numbered in the margin.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-worked-example.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+      ]
+    },
+    {
+      "name": "learning-experiment",
+      "type": "registry:component",
+      "title": "LearningComponent: Experiment",
+      "description": "`experiment`: materials, steps, safety, what to observe.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-experiment.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+      ]
+    },
+    {
+      "name": "learning-exercise",
+      "type": "registry:component",
+      "title": "LearningComponent: Exercise",
+      "description": "`exercise`: interaction, hints, feedback by inversion + glyph + words, misconceptions.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-exercise.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json",
+        "https://abdulwahed-sweden.github.io/design/r/feedback.json",
+        "button"
+      ]
+    },
+    {
+      "name": "learning-check",
+      "type": "registry:component",
+      "title": "LearningComponent: Check",
+      "description": "`check`: assessment evidence; nothing explanatory before an answer.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-check.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json",
+        "https://abdulwahed-sweden.github.io/design/r/feedback.json",
+        "button"
+      ]
+    },
+    {
+      "name": "learning-key-point",
+      "type": "registry:component",
+      "title": "LearningComponent: Key point",
+      "description": "`key_point`: one thing to remember.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/items/learning-key-point.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+      ]
+    },
+    {
+      "name": "unit-renderer",
+      "type": "registry:component",
+      "title": "Unit renderer",
+      "description": "<UnitRenderer unit mode /> applies the session-mode table (learn, practice, assess, review); <UnitCover unit />. Local UI state only.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/unit-renderer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/atlas/learning/unit-cover.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-text.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-definition.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-formula.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-figure.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-timeline.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-comparison.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-worked-example.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-experiment.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-key-point.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-map.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-exercise.json",
+        "https://abdulwahed-sweden.github.io/design/r/learning-check.json",
+        "https://abdulwahed-sweden.github.io/design/r/stage-shell.json",
+        "https://abdulwahed-sweden.github.io/design/r/summary-card.json",
+        "https://abdulwahed-sweden.github.io/design/r/subject-cover.json"
+      ]
+    },
+    {
+      "name": "unit-to-markdown",
+      "type": "registry:lib",
+      "title": "Unit to Markdown",
+      "description": "unitToMarkdown(unit, mode): the same unit as clean Markdown for chats and print.",
+      "files": [
+        {
+          "path": "registry/atlas/learning/unit-to-markdown.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
       ]
     },
     {

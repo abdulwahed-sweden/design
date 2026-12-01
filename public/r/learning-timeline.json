@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "learning-timeline",
+  "title": "LearningComponent: Timeline",
+  "description": "`timeline`: dated events on a ruled spine.",
+  "registryDependencies": [
+    "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/items/learning-timeline.tsx",
+      "content": "import { Markdown } from \"@/registry/atlas/learning/markdown\"\nimport type { TimelineItem } from \"@/registry/atlas/learning/unit-types\"\n\nimport { Eyebrow } from \"@/registry/atlas/learning/items/learning-eyebrow\"\n\n/** `timeline`: dates in the margin, events on a ruled spine. */\nexport function LearningTimeline({ item }: { item: TimelineItem }) {\n  return (\n    <div>\n      <Eyebrow>Tidslinje</Eyebrow>\n      <ol className=\"relative ms-3 mt-5 border-s-2 border-foreground\">\n        {item.events.map((event, i) => (\n          <li\n            key={i}\n            className=\"relative grid gap-1 ps-7 pb-7 last:pb-0 sm:grid-cols-[10rem_1fr] sm:gap-6\"\n          >\n            <span\n              aria-hidden=\"true\"\n              className=\"absolute -start-[7px] top-1.5 size-3 rounded-full border-2 border-foreground bg-background\"\n            />\n            <span className=\"font-formula text-ui font-medium tabular-nums\">\n              {event.date}\n            </span>\n            <Markdown text={event.label} className=\"text-body-l\" />\n          </li>\n        ))}\n      </ol>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

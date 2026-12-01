@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "learning-formula",
+  "title": "LearningComponent: Formula",
+  "description": "`formula`: LaTeX via KaTeX (monochrome), `spoken` as the accessible label.",
+  "dependencies": [
+    "katex"
+  ],
+  "registryDependencies": [
+    "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/items/learning-formula.tsx",
+      "content": "import katex from \"katex\"\n\nimport { Markdown } from \"@/registry/atlas/learning/markdown\"\nimport type { FormulaItem } from \"@/registry/atlas/learning/unit-types\"\n\n/**\n * `formula`: LaTeX typeset by KaTeX in currentColor (monochrome). Screen\n * readers get the unit's `spoken` text; the typeset math is hidden from them.\n */\nexport function LearningFormula({ item }: { item: FormulaItem }) {\n  const html = katex.renderToString(item.latex, {\n    displayMode: true,\n    output: \"html\",\n    throwOnError: false,\n    errorColor: \"currentColor\",\n    strict: \"ignore\",\n  })\n  return (\n    <figure className=\"space-y-3\">\n      <div\n        role=\"math\"\n        aria-label={item.spoken}\n        className=\"overflow-x-auto py-2 text-formula\"\n      >\n        <span aria-hidden=\"true\" dangerouslySetInnerHTML={{ __html: html }} />\n      </div>\n      {item.legend ? (\n        <figcaption className=\"max-w-measure border-s-2 border-rule ps-4 text-body\">\n          <Markdown text={item.legend} />\n        </figcaption>\n      ) : null}\n    </figure>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "css": {
+    "@import \"katex/dist/katex.min.css\"": {}
+  },
+  "type": "registry:component"
+}

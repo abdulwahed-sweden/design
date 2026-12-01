@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "learning-worked-example",
+  "title": "LearningComponent: Worked example",
+  "description": "`worked_example`: steps numbered in the margin.",
+  "registryDependencies": [
+    "https://abdulwahed-sweden.github.io/design/r/learning-unit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/atlas/learning/items/learning-worked-example.tsx",
+      "content": "import { Markdown } from \"@/registry/atlas/learning/markdown\"\nimport type { WorkedExampleItem } from \"@/registry/atlas/learning/unit-types\"\n\nimport { Eyebrow } from \"@/registry/atlas/learning/items/learning-eyebrow\"\n\n/** `worked_example`: problem, steps numbered in the margin, answer under a double rule. */\nexport function LearningWorkedExample({ item }: { item: WorkedExampleItem }) {\n  return (\n    <div className=\"max-w-3xl\">\n      <Eyebrow>Exempel</Eyebrow>\n      <Markdown\n        text={item.problem}\n        className=\"mt-3 font-text text-title-3 font-bold\"\n      />\n      <ol className=\"mt-8\">\n        {item.steps.map((step, i) => (\n          <li\n            key={i}\n            className=\"grid grid-cols-[3rem_1fr] gap-4 border-t border-rule py-5 sm:grid-cols-[4.5rem_1fr]\"\n          >\n            <span\n              aria-hidden=\"true\"\n              className=\"font-display text-title-1 leading-none text-muted-foreground tabular-nums\"\n            >\n              {i + 1}\n            </span>\n            <Markdown text={step} className=\"min-w-0 text-body-l\" />\n          </li>\n        ))}\n      </ol>\n      <div className=\"grid grid-cols-[3rem_1fr] gap-4 border-t-[3px] border-double border-foreground pt-5 sm:grid-cols-[4.5rem_1fr]\">\n        <span className=\"pt-1.5 font-ui text-caption font-semibold tracking-[0.18em] uppercase\">\n          Svar\n        </span>\n        <Markdown text={item.answer} className=\"text-body-l font-bold\" />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

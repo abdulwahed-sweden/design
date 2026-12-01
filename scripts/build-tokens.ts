@@ -249,19 +249,43 @@ registry.items = [
 // resolves bare names against its own registry. Bare names here ("utils",
 // "button") are shadcn's own items.
 const url = (name: string) => `${REGISTRY_URL}/r/${name}.json`
+const ITEM_KINDS = [
+  "text",
+  "definition",
+  "formula",
+  "figure",
+  "timeline",
+  "comparison",
+  "worked-example",
+  "experiment",
+  "key-point",
+]
 const DEPENDENCIES: Record<string, string[]> = {
   "atlas-theme": fontItems.map((f) => f.name),
   "subject-patterns": ["atlas-theme"],
   "subject-icon": [],
   "subject-cover": ["utils", "subject-icon", "subject-patterns"],
   halftone: [],
-  formula: ["utils", "atlas-theme"],
-  definition: ["utils", "atlas-theme"],
   feedback: ["utils", "atlas-theme"],
-  "exercise-card": ["utils", "button", "feedback"],
-  "worked-example": ["utils", "formula"],
-  "stage-shell": ["utils", "atlas-theme"],
   "summary-card": ["utils", "subject-patterns", "subject-cover"],
+  "learning-unit": ["utils", "atlas-theme"],
+  ...Object.fromEntries(
+    ITEM_KINDS.map((k) => [`learning-${k}`, ["learning-unit"]])
+  ),
+  "learning-map": ["learning-unit", "subject-patterns"],
+  "learning-exercise": ["learning-unit", "feedback", "button"],
+  "learning-check": ["learning-unit", "feedback", "button"],
+  "stage-shell": ["utils", "learning-unit"],
+  "unit-renderer": [
+    ...ITEM_KINDS.map((k) => `learning-${k}`),
+    "learning-map",
+    "learning-exercise",
+    "learning-check",
+    "stage-shell",
+    "summary-card",
+    "subject-cover",
+  ],
+  "unit-to-markdown": ["learning-unit"],
 }
 const shadcnItems = new Set(["utils", "button"])
 for (const [name, deps] of Object.entries(DEPENDENCIES)) {
