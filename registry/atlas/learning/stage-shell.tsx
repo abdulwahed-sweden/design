@@ -4,13 +4,14 @@ import { cn } from "@/lib/utils"
 import {
   stageLabels,
   stageNumber,
+  stageQuestions,
   type Stage,
 } from "@/registry/atlas/learning/stages"
 
 export type StageShellProps = Omit<React.ComponentProps<"section">, "title"> & {
   stage: Stage
-  /** The stage heading, e.g. "Vad betyder likvärdig?" */
-  title: React.ReactNode
+  /** The stage heading. Default: the question the stage answers. */
+  title?: React.ReactNode
   /** Override the stage label (default: Swedish). */
   label?: string
   /** Material of the whole stage band. */
@@ -59,7 +60,7 @@ export function StageShell({
             />
           </div>
           <h2 id={headingId} className="mt-5 max-w-[22ch] text-title-1">
-            {title}
+            {title ?? stageQuestions[stage]}
           </h2>
         </header>
         <div className="mt-12">{children}</div>

@@ -17,39 +17,42 @@ import {
  */
 export function StageRail({
   labels = stageLabels,
+  visible = stages,
   className,
   "aria-label": ariaLabel = "Lektionens delar",
 }: {
   labels?: Record<Stage, string>
+  /** The stages rendered on the page (session modes hide some). */
+  visible?: readonly Stage[]
   className?: string
   "aria-label"?: string
 }) {
   const [current, setCurrent] = React.useState<Stage>("intro")
 
   React.useEffect(() => {
-    const sections = stages
+    const sections = visible
       .map((s) => document.getElementById(`stage-${s}`))
       .filter((el): el is HTMLElement => el !== null)
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
+        const topmost = entries
           .filter((e) => e.isIntersecting)
           .sort(
             (a, b) => a.boundingClientRect.top - b.boundingClientRect.top
           )[0]
-        const stage = visible?.target.getAttribute("data-stage") as Stage | null
+        const stage = topmost?.target.getAttribute("data-stage") as Stage | null
         if (stage) setCurrent(stage)
       },
       { rootMargin: "-30% 0px -60% 0px" }
     )
     sections.forEach((s) => observer.observe(s))
     return () => observer.disconnect()
-  }, [])
+  }, [visible])
 
   return (
     <nav aria-label={ariaLabel} className={cn("font-ui", className)}>
       <ol className="flex gap-1 lg:flex-col">
-        {stages.map((stage) => {
+        {visible.map((stage) => {
           const active = stage === current
           return (
             <li key={stage}>

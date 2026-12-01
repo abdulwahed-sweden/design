@@ -49,3 +49,7 @@ export const subjects: readonly Subject[] = [
   },
   { id: "crafts", name: "Slöjd", code: "SL", mark: "2 räta · 2 aviga" },
 ]
+
+export function getSubject(id: string): Subject | undefined {
+  return subjects.find((s) => s.id === id)
+}

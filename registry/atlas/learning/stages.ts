@@ -1,5 +1,7 @@
-/** The seven stages of a LearningUnit, in order (LearningUnit spec). */
-export const stages = [
+import type { StageKind } from "@/registry/atlas/learning/unit-types"
+
+/** The seven stages of a LearningUnit, in reference order. */
+export const stages: readonly StageKind[] = [
   "intro",
   "prerequisites",
   "explanation",
@@ -7,12 +9,12 @@ export const stages = [
   "practice",
   "assessment",
   "summary",
-] as const
+]
 
-export type Stage = (typeof stages)[number]
+export type Stage = StageKind
 
-/** Default Swedish labels. Pass your own to StageShell/StageRail to translate. */
-export const stageLabels: Record<Stage, string> = {
+/** Swedish stage names. */
+export const stageLabels: Record<StageKind, string> = {
   intro: "Introduktion",
   prerequisites: "Förkunskaper",
   explanation: "Förklaring",
@@ -22,5 +24,16 @@ export const stageLabels: Record<Stage, string> = {
   summary: "Sammanfattning",
 }
 
-export const stageNumber = (stage: Stage) =>
+/** The question each stage answers for the learner. */
+export const stageQuestions: Record<StageKind, string> = {
+  intro: "Vad ska jag kunna?",
+  prerequisites: "Vad behöver jag redan kunna?",
+  explanation: "Hur hänger det ihop?",
+  example: "Hur ser det ut när någon gör det?",
+  practice: "Kan jag göra det själv?",
+  assessment: "Kan jag visa att jag kan?",
+  summary: "Vad ska jag komma ihåg?",
+}
+
+export const stageNumber = (stage: StageKind) =>
   String(stages.indexOf(stage) + 1).padStart(2, "0")
