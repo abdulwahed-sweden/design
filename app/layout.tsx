@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import "katex/dist/katex.min.css"
+
 import { ModeSwitch, modeScript } from "./_components/mode-switch"
 import { fontVariables } from "./fonts"
 import "./globals.css"
@@ -44,6 +46,9 @@ export default function RootLayout({
                 <Link href="/" className="hover:underline">
                   Lektion
                 </Link>
+                <Link href="/units/" className="hover:underline">
+                  Enheter
+                </Link>
                 <Link href="/subjects/" className="hover:underline">
                   Ämnen
                 </Link>
@@ -61,6 +66,7 @@ export default function RootLayout({
             <span>Atlas · SweetLearns designsystem · MIT</span>
             <nav aria-label="Sidfot" className="flex gap-5 sm:hidden">
               <Link href="/">Lektion</Link>
+              <Link href="/units/">Enheter</Link>
               <Link href="/subjects/">Ämnen</Link>
               <Link href="/system/">System</Link>
             </nav>

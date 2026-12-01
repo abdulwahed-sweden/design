@@ -5,9 +5,10 @@ import { subjects } from "@/lib/subjects"
 import { readScale } from "@/lib/tokens"
 import { Halftone } from "@/registry/atlas/graphics/halftone"
 import { SubjectIcon } from "@/registry/atlas/icons/subject-icon"
-import { Definition } from "@/registry/atlas/learning/definition"
 import { Feedback } from "@/registry/atlas/learning/feedback"
-import { Formula, Fraction } from "@/registry/atlas/learning/formula"
+import { LearningItemView } from "@/registry/atlas/learning/unit-renderer"
+import type { LearningItem, LearningUnit } from "@/contract/types"
+import { getUnits } from "@/lib/units"
 import { Button } from "@/registry/atlas/ui/button"
 import { Input } from "@/registry/atlas/ui/input"
 import { Label } from "@/registry/atlas/ui/label"
@@ -160,7 +161,33 @@ function Chapter({
   )
 }
 
+const itemKinds: { kind: LearningItem["kind"]; label: string }[] = [
+  { kind: "text", label: "Text" },
+  { kind: "definition", label: "Definition" },
+  { kind: "formula", label: "Formel" },
+  { kind: "figure", label: "Bild" },
+  { kind: "timeline", label: "Tidslinje" },
+  { kind: "map", label: "Karta" },
+  { kind: "comparison", label: "Jämförelse" },
+  { kind: "worked_example", label: "Löst exempel" },
+  { kind: "experiment", label: "Experiment" },
+  { kind: "exercise", label: "Övning" },
+  { kind: "check", label: "Kontroll" },
+  { kind: "key_point", label: "Kom ihåg" },
+]
+
+function firstOfKind(units: LearningUnit[], kind: LearningItem["kind"]) {
+  for (const unit of units) {
+    for (const stage of unit.stages) {
+      const item = stage.items.find((i) => i.kind === kind)
+      if (item) return { unit, item }
+    }
+  }
+  return null
+}
+
 export default function SystemPage() {
+  const units = getUnits()
   const grays = readScale()
   const paper = grays[0]![1]
   const ink = grays[grays.length - 1]![1]
@@ -372,28 +399,96 @@ export default function SystemPage() {
         </p>
       </Chapter>
 
-      <Chapter number="07" title="Komponenter">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div className="space-y-8">
-            <div className="flex flex-wrap gap-3">
-              <Button>Kontrollera</Button>
-              <Button variant="outline">Ledtråd</Button>
-              <Button variant="secondary">Spara</Button>
-              <Button variant="ghost">Hoppa över</Button>
-            </div>
-            <div className="grid max-w-sm gap-2">
-              <Label htmlFor="sys-name">Ditt namn</Label>
-              <Input id="sys-name" placeholder="Förnamn" />
-            </div>
-            <Formula block className="text-[clamp(2rem,4vw,3rem)]">
-              <Fraction numerator="2 · 4" denominator="3 · 4" /> ={" "}
-              <Fraction numerator={8} denominator={12} />
-            </Formula>
+      <Chapter number="07" title="Kontroller">
+        <div className="space-y-8">
+          <div className="flex flex-wrap gap-3">
+            <Button>Kontrollera</Button>
+            <Button variant="outline">Ledtråd</Button>
+            <Button variant="secondary">Spara</Button>
+            <Button variant="ghost">Hoppa över</Button>
           </div>
-          <Definition term="Likvärdiga bråk">
-            Två bråk är likvärdiga om de beskriver lika stor del av samma
-            helhet.
-          </Definition>
+          <div className="grid max-w-sm gap-2">
+            <Label htmlFor="sys-name">Ditt namn</Label>
+            <Input id="sys-name" placeholder="Förnamn" />
+          </div>
+        </div>
+      </Chapter>
+
+      <Chapter number="08" title="Innehållstyper" className="material-chalk">
+        <p className="max-w-measure text-body-l text-muted-foreground">
+          De tolv sorterna LearningItem i kontraktet, var och en med sin
+          komponent. Exemplen är hämtade ur referensenheterna.
+        </p>
+        <ol className="mt-12 space-y-16">
+          {itemKinds.map(({ kind, label }, i) => {
+            const found = firstOfKind(units, kind)
+            if (!found) return null
+            return (
+              <li
+                key={kind}
+                className="grid gap-6 border-t border-foreground pt-6 lg:grid-cols-[14rem_1fr]"
+              >
+                <div>
+                  <p className="font-formula text-caption text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")} · {kind}
+                  </p>
+                  <h3 className="mt-2 text-title-2">{label}</h3>
+                  <p className="mt-2 font-formula text-caption text-muted-foreground">
+                    {found.unit.id}
+                  </p>
+                </div>
+                <div className="material-paper edge-top min-w-0 rounded-xs border p-6 sm:p-8">
+                  <LearningItemView
+                    item={found.item}
+                    unit={found.unit}
+                    id={`system-${kind}`}
+                  />
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      </Chapter>
+
+      <Chapter number="09" title="Höger till vänster">
+        <div
+          dir="rtl"
+          lang="ar"
+          className="material-paper edge-top rounded-xs border p-8 sm:p-12"
+        >
+          <div className="flex items-baseline gap-4">
+            <span className="font-ui text-caption font-medium text-muted-foreground">
+              ٠١ · مقدمة
+            </span>
+            <span
+              aria-hidden="true"
+              className="ink-draw h-px flex-1 bg-foreground"
+            />
+          </div>
+          <h3 className="mt-5 text-title-1">الكسور المتكافئة</h3>
+          <h4 className="mt-6 text-title-3">عنوان فرعي بالعربية</h4>
+          <p className="mt-4 max-w-[52ch] text-body-l">
+            أن تستطيع أن تشرح لماذا <code className="font-formula">3/4</code> و
+            <code className="font-formula">9/12</code> متساويان، وأن تجد كسورًا
+            أخرى مكافئة لهما.
+          </p>
+          <ol className="mt-8 border-t-[3px] border-double border-foreground">
+            {[
+              "تستطيع أن تُظهر برسم أن كسرين يغطيان الجزء نفسه من الكل.",
+              "تستطيع توسيع الكسر واختصاره.",
+              "تستطيع أن تشرح لماذا يجب تغيير البسط والمقام بالعدد نفسه.",
+            ].map((sign, i) => (
+              <li
+                key={sign}
+                className="grid grid-cols-[3rem_1fr] border-b border-rule py-4 text-body-l"
+              >
+                <span className="font-formula text-[0.9rem] text-muted-foreground">
+                  0{i + 1}
+                </span>
+                {sign}
+              </li>
+            ))}
+          </ol>
         </div>
       </Chapter>
     </>
