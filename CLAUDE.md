@@ -51,6 +51,17 @@ Presentation only. Read README.md for structure and commands.
 **Never use the word "Block" for learning concepts.** In shadcn, "blocks"
 means composite UI.
 
+## LearningUnit contract
+
+- `contract/learning-unit.schema.json` is the source; `contract/types.ts` and
+  `registry/atlas/learning/unit-types.ts` are generated (`pnpm contract:build`).
+- Units are data only (`fixtures/units/`); `pnpm units:validate` enforces
+  rules 1–9. Never put HTML, colour values or component names in a unit.
+- Components read the contract; they never extend it. Contract changes are
+  proposals for SweetLearn (the contract moves there at P7).
+- Renderers hold local UI state only (current stage, answers in memory).
+  Nothing is persisted or scored.
+
 ## Workflow
 
 - Tokens live in `registry/atlas/tokens/foundation.css` and

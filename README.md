@@ -16,7 +16,9 @@ Showcase and registry: <https://abdulwahed-sweden.github.io/design/>
 
 - `/`: one learning unit, designed end to end (Matematik → Bråk → Likvärdiga bråk)
 - `/subjects/`: sixteen subject covers, distinguishable without colour
-- `/system/`: the specimen (type, scale, materials, patterns, components)
+- `/units/`: five reference LearningUnits (mathematics, physics, history,
+  Swedish, art) in four session modes and as Markdown
+- `/system/`: the specimen (type, scale, materials, patterns, the twelve item kinds)
 
 ## Install (React, shadcn registry)
 
@@ -71,6 +73,24 @@ their dark equivalents; graphite and ink stay.
 desktop maxima shown. Sizes are in rem, so they follow the reader's
 browser font-size setting (a 20px default makes 19px read as about 24px). Fonts: `font-display`, `font-text`, `font-ui`,
 `font-formula`.
+
+## LearningUnits
+
+`contract/learning-unit.schema.json` defines a `LearningUnit` (see
+[`contract/README.md`](contract/README.md)). Atlas renders units with one
+LearningComponent per item kind and applies the session-mode table:
+
+```tsx
+import { UnitRenderer } from "@/components/unit-renderer"
+import { unitToMarkdown } from "@/lib/unit-to-markdown"
+
+;<UnitRenderer unit={unit} mode="assess" /> // learn | practice | assess | review
+unitToMarkdown(unit, "learn") // the same unit as Markdown
+```
+
+```bash
+npx shadcn add $R/unit-renderer.json $R/unit-to-markdown.json
+```
 
 ## Without React
 
