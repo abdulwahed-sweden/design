@@ -1,0 +1,353 @@
+{
+  "id": "bild.farglara.sekundarfarger",
+  "version": "1.0.0",
+  "locale": "sv-SE",
+  "title": "Blanda sekundärfärger",
+  "subject": "arts",
+  "area": "Färglära",
+  "objective": {
+    "verb": "blanda",
+    "statement": "Eleven kan blanda sekundärfärgerna orange, grön och lila av primärfärgerna röd, gul och blå och visa resultatet i ett eget färgschema."
+  },
+  "success_criteria": [
+    {
+      "id": "k1",
+      "statement": "Jag kan blanda orange, grön och lila med målarfärg och visa dem i ett färgschema."
+    },
+    {
+      "id": "k2",
+      "statement": "Jag kan säga vilka två primärfärger som blir orange, grön och lila."
+    },
+    {
+      "id": "k3",
+      "statement": "Jag kan visa hur blandningen ändras när jag tar mer av den ena färgen."
+    },
+    {
+      "id": "k4",
+      "statement": "Jag kan hålla isär färgerna genom att skölja penseln och blanda på paletten."
+    }
+  ],
+  "curriculum_refs": [
+    {
+      "source": "skolverket",
+      "subject": "Bild, centralt innehåll i årskurs 1–3, Tekniker, verktyg och material",
+      "text": "Olika element som bygger upp form, yta samt för- och bakgrund i en bild, till exempel linjer och färg."
+    },
+    {
+      "source": "skolverket",
+      "subject": "Bild, centralt innehåll i årskurs 1–3, Tekniker, verktyg och material",
+      "text": "Några verktyg och material för teckning, måleri, modellering och konstruktioner samt för fotografering och annat digitalt arbete med bilder."
+    },
+    {
+      "source": "skolverket",
+      "subject": "Bild, centralt innehåll i årskurs 1–3, Bildframställning",
+      "text": "Teckning, måleri, modellering och konstruktion."
+    },
+    {
+      "source": "skolverket",
+      "subject": "Bild, syfte",
+      "text": "förmåga att skapa bilder med olika tekniker, verktyg och material,"
+    }
+  ],
+  "prerequisites": [],
+  "grade_span": "1–3",
+  "stages": [
+    {
+      "kind": "intro",
+      "items": [
+        {
+          "kind": "text",
+          "body": "Titta på en bild av en solnedgång, en äng eller ett fält med lavendel. Där finns orange, grönt och lila. Men i din färglåda kanske det bara finns **röd**, **gul** och **blå**. Hur kan konstnären ändå måla alla de andra färgerna?"
+        },
+        {
+          "kind": "text",
+          "body": "I dag ska du bli en färgdetektiv. Du ska blanda tre nya färger av bara tre färger, och du ska se vad som händer när du tar lite mer av den ena än den andra."
+        }
+      ]
+    },
+    {
+      "kind": "explanation",
+      "items": [
+        {
+          "kind": "definition",
+          "term": "Primärfärg",
+          "body": "En färg som du *inte* kan blanda fram av andra färger. I skolans målarfärger använder vi **röd**, **gul** och **blå** som primärfärger."
+        },
+        {
+          "kind": "definition",
+          "term": "Sekundärfärg",
+          "body": "En färg som du får när du blandar **två** primärfärger. Det finns tre sekundärfärger: **orange**, **grön** och **lila**."
+        },
+        {
+          "kind": "comparison",
+          "columns": ["Du blandar", "och", "Du får"],
+          "rows": [
+            ["röd", "gul", "**orange**"],
+            ["gul", "blå", "**grön**"],
+            ["röd", "blå", "**lila**"]
+          ]
+        },
+        {
+          "kind": "definition",
+          "term": "Nyans",
+          "body": "En variant av en färg. Ett orange som har mycket gult i sig är en annan nyans än ett orange som har mycket rött i sig."
+        },
+        {
+          "kind": "text",
+          "body": "Hur mycket du tar av varje färg spelar roll:\n- Mer **gul** i orange gör det ljusare och gulare.\n- Mer **röd** i orange gör det rödare, nästan som en tomat.\n- Mer **blå** i grön gör den mörkare, som en gran.\n- Mer **gul** i grön gör den ljusare, som nyutslagna blad.\n\nGul är en ljus färg, så du behöver ofta *mycket* gul och bara *lite* av den andra färgen. Börja därför alltid med den ljusa färgen och tillsätt den mörka lite i taget."
+        },
+        {
+          "kind": "text",
+          "body": "Bra att veta för läraren: i tryckfärger och på skärmar använder man andra grundfärger, nämligen *magenta* (en kall rosaröd), gul och *cyan* (en klar ljusblå). Skolans röda och blåa är bara ungefärliga primärfärger. Därför blir lila av vanlig röd och blå ofta lite grumlig eller brunaktig. Har ni en kall, rosaaktig röd (till exempel karmin eller magenta) i färglådan blir lila klarare."
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "items": [
+        {
+          "kind": "figure",
+          "description": "En färgcirkel med sex fält som sitter runt en ring, som tårtbitar. Uppifrån och medsols: **gul**, **orange**, **röd**, **lila**, **blå**, **grön**, och sedan tillbaka till gul. Primärfärgerna röd, gul och blå sitter i varannan bit. Mellan två primärfärger sitter alltid den sekundärfärg som de blir tillsammans: orange mellan gul och röd, lila mellan röd och blå, grön mellan blå och gul. Färgerna som står mitt emot varandra i cirkeln heter komplementfärger, till exempel gul och lila."
+        },
+        {
+          "kind": "worked_example",
+          "problem": "Blanda en **orange** som liknar skalet på en apelsin.",
+          "steps": [
+            "Doppa penseln i vatten och ta upp en stor klick **gul** täckfärg. Lägg den på paletten.",
+            "Skölj penseln i vattenburken och torka av den mot kanten.",
+            "Ta upp en *liten* klick **röd** och lägg den bredvid den gula.",
+            "Dra in lite av den röda i den gula och rör runt. Nu är färgen gulorange.",
+            "Tillsätt lite mer röd i taget tills färgen liknar apelsinskalet. Måla en provruta på papperet och jämför."
+          ],
+          "answer": "Du har blandat orange av gul och röd. Du började med mycket gul och lade till röd lite i taget, så att du kunde stanna precis när nyansen blev rätt."
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "items": [
+        {
+          "kind": "experiment",
+          "materials": [
+            "Täckfärg eller vattenfärg i röd, gul och blå",
+            "En mjuk pensel, mellanstor",
+            "En vattenburk med rent vatten",
+            "En palett eller ett plastlock att blanda på",
+            "Ett kraftigt ritpapper, gärna akvarellpapper",
+            "Hushållspapper att torka penseln på",
+            "En blyertspenna"
+          ],
+          "steps": [
+            "Rita en färgcirkel med sex fält på papperet. Skriv lätt med blyerts *gul*, *orange*, *röd*, *lila*, *blå* och *grön* i fälten, i den ordningen runt cirkeln.",
+            "Måla de tre fälten för **gul**, **röd** och **blå** med färg direkt ur färglådan. Skölj penseln mellan varje färg.",
+            "Blanda **orange** av gul och röd på paletten. Börja med gul. Måla orange-fältet.",
+            "Skölj penseln. Blanda **grön** av gul och blå. Börja med gul och tillsätt blå lite i taget. Måla grön-fältet.",
+            "Skölj penseln. Blanda **lila** av röd och blå. Börja med röd. Måla lila-fältet.",
+            "Under cirkeln: måla en rad med tre rutor grön. Den första med mest gul, den andra lika mycket gul och blå, den tredje med mest blå.",
+            "Låt papperet torka plant."
+          ],
+          "safety": "- Stoppa aldrig penseln eller färgen i munnen.\n- Byt vatten i burken när det blir grumligt, annars blir alla färger smutsiga.\n- Tvätta penslarna med vatten och lite tvål efter lektionen och låt dem torka med håren uppåt.\n- Torka upp spill direkt och tvätta händerna när du är klar.",
+          "observe": "Titta på dina tre gröna rutor. Vilken är ljusast och vilken är mörkast? Vad hände när du tog mer blå? Jämför också orange, grön och lila: blev någon av dem grumligare än de andra? Fundera på om det kan bero på vattnet, på penseln eller på vilken röd och blå du använde."
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Vilka två färger blandar du för att få **grön**?",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "Gul och blå",
+              "Röd och gul",
+              "Röd och blå",
+              "Blå och svart"
+            ],
+            "correct": [0]
+          },
+          "hints": [
+            "Titta i färgcirkeln: vilka två färger sitter på var sin sida om grön?",
+            "Tänk på en solig himmel över gräset. Vilka färger ser du?"
+          ],
+          "feedback": {
+            "correct": "Ja! **Gul** och **blå** blir grön. Mer gul ger en ljusare grön och mer blå ger en mörkare grön.",
+            "incorrect": "Inte riktigt. Röd och gul blir orange och röd och blå blir lila. Grön får du av **gul** och **blå**. Svart gör inte en färg grön, den gör den bara grumligare.",
+            "misconception_ids": ["m-svart"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Skriv vilken färg du får om du blandar **röd** och **blå**.",
+          "response": {
+            "kind": "short_text",
+            "accepted": ["lila", "lilla", "violett", "purpur"]
+          },
+          "hints": [
+            "Det är färgen på en plommonsoppa eller på lavendel.",
+            "Den sitter mellan röd och blå i färgcirkeln."
+          ],
+          "feedback": {
+            "correct": "Rätt, röd och blå blir **lila**. Om din lila blev brunaktig kan du prova en röd som drar mer åt rosa.",
+            "incorrect": "Röd och blå blir **lila**. Prova på paletten och se själv."
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Ditt orange ser nästan gult ut. Du vill att det ska bli mer likt en apelsin. Vad gör du?",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "Tar mer gul, för då blir färgen mörkare",
+              "Tillsätter lite röd i taget och rör om",
+              "Tillsätter lite svart",
+              "Börjar om med bara röd"
+            ],
+            "correct": [1]
+          },
+          "hints": [
+            "Orange består av två färger. Vilken av dem har du för lite av?",
+            "Blir en färg verkligen mörkare av att du tar mer av en ljus färg?"
+          ],
+          "feedback": {
+            "correct": "Precis. Lite **röd** i taget flyttar nyansen från gulorange mot apelsin, och du kan stanna när det ser rätt ut.",
+            "incorrect": "Mer gul gör orange *ännu gulare och ljusare*, inte mörkare. Svart gör färgen grumlig och brunaktig. Tillsätt i stället lite **röd** i taget.",
+            "misconception_ids": ["m-morkare", "m-svart"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Den röda färgen i din färglåda är slut. Din kompis säger: *Vi blandar fram röd av orange och lila i stället!* Stämmer det?",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "Ja, orange och lila blir en klar röd",
+              "Nej, röd är en primärfärg och går inte att blanda fram av andra färger"
+            ],
+            "correct": [1]
+          },
+          "hints": [
+            "Vad betyder ordet primärfärg?",
+            "Både orange och lila har ju redan röd i sig. Vad mer finns i dem?"
+          ],
+          "feedback": {
+            "correct": "Ja! Röd är en **primärfärg**. Orange och lila innehåller också gul och blå, så blandningen blir en grumlig rödbrun, inte en klar röd.",
+            "incorrect": "Röd, gul och blå är **primärfärger**. De kan inte blandas fram av andra färger. Orange och lila tillsammans blir en grumlig rödbrun.",
+            "misconception_ids": ["m-rott"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Du har tre gröna rutor. Ruta A har mest gul, ruta B har lika mycket gul och blå, ruta C har mest blå. Vilken ruta är **mörkast**?",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "Ruta A",
+              "Ruta B",
+              "Ruta C",
+              "De är lika mörka, för alla är gröna"
+            ],
+            "correct": [2]
+          },
+          "hints": [
+            "Vilken av färgerna gul och blå är mörkast?",
+            "Titta på dina egna gröna rutor från experimentet."
+          ],
+          "feedback": {
+            "correct": "Ja, **ruta C** är mörkast eftersom blå är en mörkare färg än gul. Hur mycket du tar av varje färg ändrar nyansen.",
+            "incorrect": "Alla tre är gröna, men de är olika **nyanser**. Blå är mörkare än gul, så den gröna med mest blå, ruta C, blir mörkast.",
+            "misconception_ids": ["m-proportion", "m-morkare"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "assessment",
+      "items": [
+        {
+          "kind": "check",
+          "prompt": "Fotografera ditt torra färgschema med de sex fälten och raden med tre gröna rutor. Lämna in bilden.",
+          "response": {
+            "kind": "upload",
+            "instructions": "Ta ett foto rakt ovanifrån i bra ljus, gärna dagsljus, så att färgerna syns som de är. Hela papperet ska synas. Använd inte filter. Skriv ditt namn på baksidan av papperet, inte i bilden."
+          },
+          "criteria": ["k1", "k3"],
+          "evidence_kind": "artifact"
+        },
+        {
+          "kind": "check",
+          "prompt": "Vilka påståenden stämmer? Välj **alla** som är rätt.",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "Röd och gul blir orange",
+              "Gul och blå blir grön",
+              "Röd och blå blir lila",
+              "Gul och blå blir lila",
+              "Orange och lila blir röd"
+            ],
+            "correct": [0, 1, 2]
+          },
+          "criteria": ["k2"],
+          "evidence_kind": "response"
+        },
+        {
+          "kind": "check",
+          "prompt": "Medan du blandar färg går läraren runt och tittar. Visa och berätta: hur blandar du lila, och vad gör du om den blir för blå?",
+          "response": {
+            "kind": "long_text",
+            "rubric": [
+              "Eleven börjar med den ena primärfärgen på paletten och tillsätter den andra lite i taget.",
+              "Eleven sköljer penseln mellan färgerna så att färgerna i lådan hålls rena.",
+              "Eleven kan förklara att mer röd gör lilan rödare om den har blivit för blå.",
+              "Eleven provmålar och jämför innan fältet målas."
+            ]
+          },
+          "criteria": ["k3", "k4"],
+          "evidence_kind": "observation"
+        }
+      ]
+    },
+    {
+      "kind": "summary",
+      "items": [
+        {
+          "kind": "key_point",
+          "body": "**Röd**, **gul** och **blå** är primärfärger. De går inte att blanda fram av andra färger."
+        },
+        {
+          "kind": "key_point",
+          "body": "Två primärfärger blir en sekundärfärg:\n- röd och gul blir **orange**\n- gul och blå blir **grön**\n- röd och blå blir **lila**"
+        },
+        {
+          "kind": "key_point",
+          "body": "Hur mycket du tar av varje färg ändrar nyansen. Börja med den ljusa färgen och tillsätt den mörka lite i taget."
+        },
+        {
+          "kind": "key_point",
+          "body": "Skölj penseln mellan färgerna och byt vatten ofta, så blir dina färger klara."
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m-morkare",
+      "belief": "Mer färg av samma sort gör alltid blandningen mörkare.",
+      "correction": "Mer av en färg flyttar nyansen *mot den färgen*. Mer gul gör orange och grön ljusare, mer blå gör grön mörkare."
+    },
+    {
+      "id": "m-rott",
+      "belief": "Man kan blanda fram rött av andra färger, till exempel av orange och lila.",
+      "correction": "Röd, gul och blå är **primärfärger** och kan inte blandas fram. Orange och lila innehåller också gul och blå, så blandningen blir grumlig rödbrun."
+    },
+    {
+      "id": "m-svart",
+      "belief": "Svart gör en färg mörkare utan att ändra den.",
+      "correction": "Svart ändrar också färgen. Gul med lite svart blir olivgrön och orange med svart blir brun. Vill du ha en mörkare färg kan du ofta ta mer av den mörkare primärfärgen i stället."
+    },
+    {
+      "id": "m-proportion",
+      "belief": "Det blir alltid samma färg, hur mycket du än tar av varje.",
+      "correction": "Proportionerna avgör nyansen. Gul och blå ger allt från ljusgrön till mörkgrön beroende på hur mycket du tar av varje."
+    }
+  ],
+  "estimated_minutes": 60,
+  "status": "draft"
+}

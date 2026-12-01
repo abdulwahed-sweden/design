@@ -1,0 +1,367 @@
+{
+  "id": "hi.vasatiden.makttagande",
+  "version": "1.0.0",
+  "locale": "sv-SE",
+  "title": "Orsaker till Gustav Vasas maktövertagande",
+  "subject": "history",
+  "area": "Maktförhållanden och levnadsvillkor i Norden, cirka 1500–1800",
+  "objective": {
+    "verb": "förklara",
+    "statement": "Eleven kan förklara varför Gustav Eriksson (Vasa) kunde ta makten i Sverige 1521–1523 genom att använda flera orsaker och visa hur de hänger ihop."
+  },
+  "success_criteria": [
+    {
+      "id": "k1",
+      "statement": "Jag kan ge minst tre orsaker till Gustav Vasas maktövertagande och säga om de är politiska, ekonomiska eller militära."
+    },
+    {
+      "id": "k2",
+      "statement": "Jag kan förklara hur minst två orsaker hänger ihop och förstärker varandra."
+    },
+    {
+      "id": "k3",
+      "statement": "Jag kan använda händelser och årtal från tidslinjen som belägg i min förklaring."
+    },
+    {
+      "id": "k4",
+      "statement": "Jag kan skilja det vi vet från källorna från senare berättelser, till exempel legenden bakom Vasaloppet."
+    }
+  ],
+  "curriculum_refs": [
+    {
+      "source": "skolverket",
+      "subject": "Historia, centralt innehåll i årskurs 4–6",
+      "text": "Kampen om den politiska makten i Norden. Reformationen och framväxten av en stark kungamakt i Sverige. Uppror och motstånd mot kungamakten."
+    },
+    {
+      "source": "skolverket",
+      "subject": "Historia, betygskriterier för betyget E i slutet av årskurs 6",
+      "text": "Eleven för enkla resonemang om orsaker till och konsekvenser av samhällsförändringar och av människors handlingar i förfluten tid."
+    }
+  ],
+  "prerequisites": [],
+  "grade_span": "4–6",
+  "stages": [
+    {
+      "kind": "intro",
+      "items": [
+        {
+          "kind": "text",
+          "body": "I november 1520 lät den danske kungen Kristian II avrätta över 80 människor i Stockholm. Bara två och ett halvt år senare, midsommarafton 1523, red en ung svensk adelsman in i samma stad som Sveriges nye kung. Han hette **Gustav Eriksson** och kallas i dag Gustav Vasa."
+        },
+        {
+          "kind": "text",
+          "body": "Hur kunde det gå så snabbt? I den här lektionen letar du efter *orsaker*. Historiker förklarar sällan en stor förändring med en enda orsak. Ofta samverkar flera orsaker av olika slag."
+        },
+        {
+          "kind": "key_point",
+          "body": "Fråga att bära med dig: **Varför** kunde just Gustav Eriksson ta makten, och varför **just då**?"
+        }
+      ]
+    },
+    {
+      "kind": "explanation",
+      "items": [
+        {
+          "kind": "definition",
+          "term": "Kalmarunionen",
+          "body": "En union från 1397 där Danmark, Norge och Sverige hade en gemensam kung. Kungen satt oftast i Danmark. I Sverige ville många stormän och bönder styra mer själva, och under 1400-talet och början av 1500-talet var det ofta strid om makten."
+        },
+        {
+          "kind": "definition",
+          "term": "Riksföreståndare",
+          "body": "En person som styrde Sverige när det inte fanns någon kung som svenskarna erkände. Familjen Sture var riksföreståndare under lång tid före 1520."
+        },
+        {
+          "kind": "definition",
+          "term": "Orsak",
+          "body": "Något som bidrar till att en händelse eller förändring sker. Man kan skilja på:\n- **långsiktiga orsaker**, som byggts upp under lång tid\n- **kortsiktiga orsaker**, som utlöser händelsen\n- olika **slag** av orsaker, till exempel politiska, ekonomiska och militära"
+        },
+        {
+          "kind": "timeline",
+          "events": [
+            {
+              "date": "1397",
+              "label": "Kalmarunionen bildas. Danmark, Norge och Sverige får en gemensam kung."
+            },
+            {
+              "date": "1520, januari–februari",
+              "label": "Kristian II:s här besegrar svenskarna. Riksföreståndaren **Sten Sture den yngre** såras dödligt vid Bogesund och dör."
+            },
+            {
+              "date": "1520, 4 november",
+              "label": "Kristian II kröns till kung av Sverige i Stockholm."
+            },
+            {
+              "date": "1520, 8–9 november",
+              "label": "**Stockholms blodbad.** Över 80 personer avrättas, bland dem två biskopar, många adelsmän och borgare. Bland de döda finns Gustav Erikssons far."
+            },
+            {
+              "date": "1520–1521, vintern",
+              "label": "Gustav Eriksson försöker få dalkarlarna med sig. Först säger de nej, men i början av 1521 väljer de i Mora honom till sin hövitsman (ledare)."
+            },
+            {
+              "date": "1521, våren",
+              "label": "Upproret sprider sig. Gustavs bondehär vinner bland annat vid Västerås. **Befrielsekriget** har börjat."
+            },
+            {
+              "date": "1521, augusti",
+              "label": "Ett möte i Vadstena väljer Gustav Eriksson till **riksföreståndare**."
+            },
+            {
+              "date": "1522",
+              "label": "Hansestaden **Lübeck** lovar fartyg, soldater och lån. Lübecks flotta kan stänga sjövägen till Stockholm."
+            },
+            {
+              "date": "1523, januari–april",
+              "label": "Kristian II förlorar makten även i Danmark och flyr. Den danska sidan blir svagare."
+            },
+            {
+              "date": "1523, 6 juni",
+              "label": "En riksdag i **Strängnäs** väljer Gustav Eriksson till kung av Sverige."
+            },
+            {
+              "date": "1523, 23 juni (midsommarafton)",
+              "label": "Stockholm har kapitulerat, och Gustav håller sitt **intåg** i staden. Kalmarunionen är i praktiken slut för Sveriges del."
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "body": "Orsakerna går att sortera i tre grupper:\n- **Politiska orsaker:** Stockholms blodbad gjorde många svenskar arga på Kristian II. Samtidigt dog så många stormän och biskopar att det fanns få andra som kunde leda motståndet. Unionen var redan svag och omstridd.\n- **Militära orsaker:** Bönderna i Dalarna var vana att bära vapen och hade stött Sturarna tidigare. De gav Gustav en här från början.\n- **Ekonomiska orsaker:** Lübeck ville bryta Danmarks makt över handeln i Östersjön. Därför lånade staden ut pengar och skickade fartyg och soldater. Utan flottan var det svårt att inta Stockholm och Kalmar."
+        },
+        {
+          "kind": "comparison",
+          "columns": [
+            "Orsak",
+            "Slag av orsak",
+            "Lång eller kort sikt",
+            "Hur den hjälpte Gustav"
+          ],
+          "rows": [
+            [
+              "Missnöje med Kalmarunionen",
+              "Politisk",
+              "Lång sikt (1400-talet och framåt)",
+              "Många svenskar ville redan ha en egen ledare och styra själva."
+            ],
+            [
+              "Stockholms blodbad 1520",
+              "Politisk",
+              "Kort sikt",
+              "Skapade vrede mot Kristian II och tog bort många ledare som annars kunde ha konkurrerat med Gustav."
+            ],
+            [
+              "Dalkarlarnas stöd",
+              "Militär",
+              "Kort sikt, men byggde på en lång tradition av uppror",
+              "Gav Gustav soldater och en plats att börja upproret på."
+            ],
+            [
+              "Lübecks lån, fartyg och soldater",
+              "Ekonomisk och militär",
+              "Kort sikt (1522–1523)",
+              "Gjorde det möjligt att belägra Stockholm från sjön och betala soldater."
+            ],
+            [
+              "Kristian II förlorar makten i Danmark 1523",
+              "Politisk",
+              "Kort sikt",
+              "Motståndaren blev svag just när Gustav behövde vinna kriget."
+            ]
+          ]
+        },
+        {
+          "kind": "map",
+          "description": "Karta över Sverige och södra Östersjön under befrielsekriget 1521–1523. I norr ligger Dalarna med Mora, där dalkarlarna valde Gustav Eriksson till hövitsman, och Falun vid Stora Kopparberget. Söderut längs Mälaren ligger Västerås, där bondehären vann 1521, och Strängnäs, där riksdagen valde honom till kung 6 juni 1523. Längst österut vid Mälarens utlopp ligger Stockholm, som Gustav intog midsommarafton 1523. Kalmar ligger vid Östersjökusten i sydöst. Lübeck ligger på Östersjöns södra kust i nuvarande Tyskland, och därifrån kom flottan som hjälpte till att stänga in Stockholm från sjön.",
+          "places": [
+            "Mora",
+            "Falun",
+            "Västerås",
+            "Strängnäs",
+            "Stockholm",
+            "Kalmar",
+            "Lübeck"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "items": [
+        {
+          "kind": "worked_example",
+          "problem": "Förklara hur **Stockholms blodbad** och **dalkarlarnas stöd** hänger ihop som orsaker till att Gustav Vasa tog makten.",
+          "steps": [
+            "Beskriv den första orsaken med belägg: I november 1520 avrättade Kristian II över 80 personer i Stockholm, bland dem Gustavs far.",
+            "Säg vad orsaken ledde till: Blodbadet gjorde många svenskar arga på Kristian II. Samtidigt dog många stormän, så det fanns få andra ledare.",
+            "Koppla till nästa orsak med ett sambandsord, till exempel *därför*, *vilket ledde till* eller *det gjorde att*: Det gjorde att dalkarlarna till slut, i början av 1521, var beredda att följa Gustav.",
+            "Visa varför båda behövdes: Vreden ensam räckte inte. Gustav behövde soldater, och dalkarlarna gav honom en här. Men utan vreden efter blodbadet hade de kanske inte följt honom."
+          ],
+          "answer": "Blodbadet i november 1520 skapade vrede mot Kristian II och tog bort många andra möjliga ledare. **Därför** var dalkarlarna beredda att välja Gustav till hövitsman i början av 1521, och de gav honom den här han behövde. Orsakerna förstärkte varandra: den ena gav ett motiv, den andra gav kraft att agera."
+        },
+        {
+          "kind": "key_point",
+          "body": "En bra förklaring räknar inte bara upp orsaker. Den visar **hur orsakerna hänger ihop** med ord som *därför*, *det ledde till* och *samtidigt*."
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "items": [
+        {
+          "kind": "exercise",
+          "prompt": "Vilket påstående stämmer bäst med det vi vet om hur Gustav Vasa tog makten?",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "Gustav vann ensam, eftersom han var den enda som vågade göra motstånd.",
+              "Det berodde bara på Stockholms blodbad. Utan det hade inget hänt.",
+              "Flera orsaker samverkade: missnöje med unionen, vreden efter blodbadet, dalkarlarnas här och Lübecks fartyg och lån.",
+              "Lübeck erövrade Sverige och gav sedan landet till Gustav."
+            ],
+            "correct": [2]
+          },
+          "hints": [
+            "Titta på jämförelsetabellen. Hur många olika orsaker finns där?",
+            "Fråga dig: hade Gustav kunnat inta Stockholm utan soldater och fartyg?"
+          ],
+          "feedback": {
+            "correct": "Ja. Historiker förklarar maktövertagandet med flera orsaker som samverkade.",
+            "incorrect": "Inte riktigt. Gustav var en viktig ledare, men han behövde dalkarlarnas här och Lübecks hjälp. Blodbadet var en viktig orsak men inte den enda. Lübeck hjälpte till men erövrade inte Sverige.",
+            "misconception_ids": ["m-ensam-hjalte", "m-en-orsak"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Vilken stad lånade ut pengar och skickade fartyg till Gustav Erikssons sida 1522–1523?",
+          "response": {
+            "kind": "short_text",
+            "accepted": ["Lübeck", "Lybeck", "Lubeck"]
+          },
+          "hints": [
+            "Det var en tysk hansestad vid Östersjön.",
+            "Leta i tidslinjen vid året 1522."
+          ],
+          "feedback": {
+            "correct": "Rätt, Lübeck. Staden ville bryta Danmarks makt över handeln i Östersjön.",
+            "incorrect": "Det var Lübeck, en hansestad på Östersjöns södra kust. Utan Lübecks flotta var det svårt att inta Stockholm.",
+            "misconception_ids": ["m-ensam-hjalte"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Vasaloppet går mellan Sälen och Mora. Berättelsen bakom loppet säger att två skidlöpare hann ifatt Gustav och fick honom att vända tillbaka till Mora. Vilket påstående stämmer bäst?",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "Skidfärden är det viktigaste skälet till att Gustav blev kung.",
+              "Berättelsen kommer från en krönika som skrevs flera decennier senare av en författare som var positiv till Gustav. Den förklarar inte ensam hur han fick makten.",
+              "Vasaloppet har funnits sedan 1523 och bevisar att berättelsen är sann."
+            ],
+            "correct": [1]
+          },
+          "hints": [
+            "Vem skrev berättelsen, och när? Kunde skribenten ha haft ett skäl att göra Gustav till hjälte?",
+            "Vasaloppet åktes första gången 1922."
+          ],
+          "feedback": {
+            "correct": "Bra. Berättelsen är ett exempel på historiebruk. Vasaloppet minns händelsen, men maktövertagandet krävde mycket mer än en skidfärd.",
+            "incorrect": "Tänk på källan. Berättelsen skrevs ned långt senare av en författare som var positiv till Gustav, och Vasaloppet startade först 1922. Skidfärden förklarar inte hur Gustav vann ett krig som varade i två år.",
+            "misconception_ids": ["m-vasaloppet"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Vilken av orsakerna är en **långsiktig** orsak?",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "Stockholms blodbad 1520",
+              "Missnöjet med Kalmarunionen under 1400-talet",
+              "Lübecks flotta 1522",
+              "Kristian II:s flykt från Danmark 1523"
+            ],
+            "correct": [1]
+          },
+          "hints": [
+            "En långsiktig orsak har byggts upp under lång tid, ofta många år före händelsen."
+          ],
+          "feedback": {
+            "correct": "Rätt. Missnöjet med unionen hade funnits i över hundra år. De andra orsakerna inträffade strax före maktövertagandet.",
+            "incorrect": "Titta på årtalen. Bara missnöjet med unionen sträcker sig långt tillbaka, till 1400-talet. De andra är kortsiktiga orsaker.",
+            "misconception_ids": ["m-en-orsak"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "assessment",
+      "items": [
+        {
+          "kind": "check",
+          "prompt": "Skriv en förklaring (ungefär 8–12 meningar): **Varför kunde Gustav Eriksson ta makten i Sverige 1521–1523?** Använd minst tre orsaker av olika slag, visa hur de hänger ihop och använd händelser och årtal från tidslinjen.",
+          "response": {
+            "kind": "long_text",
+            "rubric": [
+              "Tar upp **minst tre orsaker**, till exempel missnöjet med unionen, Stockholms blodbad, dalkarlarnas stöd, Lübecks hjälp eller att Kristian II förlorade makten i Danmark.",
+              "Visar att orsakerna är av **olika slag** (politiska, ekonomiska, militära) eller skiljer på lång och kort sikt.",
+              "Förklarar **samband** mellan minst två orsaker med sambandsord, till exempel att blodbadet skapade vrede som gjorde att dalkarlarna följde Gustav.",
+              "Använder **belägg från tidslinjen**: korrekta händelser och årtal i rätt ordning, till exempel blodbadet 1520, valet i Strängnäs 6 juni 1523 och intåget i Stockholm midsommarafton 1523.",
+              "Beskriver inte maktövertagandet som en enda persons verk eller som resultat av en enda orsak."
+            ]
+          },
+          "criteria": ["k1", "k2", "k3"],
+          "evidence_kind": "explanation"
+        },
+        {
+          "kind": "check",
+          "prompt": "Vilket påstående är ett **belägg** och inte en senare berättelse?",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "Gustav Eriksson valdes till kung av en riksdag i Strängnäs den 6 juni 1523.",
+              "Gustav Eriksson vann makten tack vare att han åkte skidor från Sälen till Mora.",
+              "Gustav Eriksson besegrade danskarna helt på egen hand."
+            ],
+            "correct": [0]
+          },
+          "criteria": ["k3", "k4"],
+          "evidence_kind": "response"
+        }
+      ]
+    },
+    {
+      "kind": "summary",
+      "items": [
+        {
+          "kind": "key_point",
+          "body": "Gustav Vasas maktövertagande hade **flera samverkande orsaker**:\n- långsiktigt missnöje med Kalmarunionen\n- vreden efter Stockholms blodbad 1520, som också tog bort många andra ledare\n- dalkarlarnas och böndernas här\n- Lübecks lån, fartyg och soldater\n- att Kristian II förlorade makten i Danmark 1523"
+        },
+        {
+          "kind": "text",
+          "body": "Den 6 juni 1523 valdes Gustav till kung i Strängnäs, och midsommarafton samma år höll han sitt intåg i Stockholm. För Sveriges del var Kalmarunionen därmed slut. Berättelser som den om skidfärden till Mora är en del av hur historien har *brukats* senare, men de förklarar inte ensamma vad som hände."
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m-ensam-hjalte",
+      "belief": "Gustav Vasa vann makten ensam, som en hjälte som räddade Sverige på egen hand.",
+      "correction": "Gustav var en skicklig ledare, men han behövde dalkarlarnas och andra bönders här, stöd från delar av adeln och Lübecks lån, fartyg och soldater. Bilden av den ensamma hjälten kommer till stor del från berättelser som skrevs under och efter hans tid som kung."
+    },
+    {
+      "id": "m-en-orsak",
+      "belief": "Det fanns en enda orsak, till exempel Stockholms blodbad.",
+      "correction": "Blodbadet var en viktig kortsiktig orsak, men det samverkade med långsiktigt missnöje med unionen, dalkarlarnas stöd, Lübecks hjälp och Kristian II:s svaga läge i Danmark 1523."
+    },
+    {
+      "id": "m-vasaloppet",
+      "belief": "Skidfärden mellan Mora och Sälen, som Vasaloppet minns, var det som avgjorde att Gustav blev kung.",
+      "correction": "Berättelsen om skidlöparna finns i en krönika skriven flera decennier senare av en författare som var positiv till Gustav, och den är svår att kontrollera. Vasaloppet startade 1922. Även om berättelsen stämmer förklarar den inte hur Gustav vann ett krig som pågick 1521–1523."
+    }
+  ],
+  "estimated_minutes": 60,
+  "status": "draft"
+}

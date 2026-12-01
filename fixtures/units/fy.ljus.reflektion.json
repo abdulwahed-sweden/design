@@ -1,0 +1,300 @@
+{
+  "id": "fy.ljus.reflektion",
+  "version": "1.0.0",
+  "locale": "sv-SE",
+  "title": "Ljusets reflektion",
+  "subject": "physics",
+  "area": "Ljus",
+  "objective": {
+    "verb": "förklara",
+    "statement": "Eleven kan förklara hur ljus reflekteras mot en plan spegel med hjälp av reflektionslagen och rita hur ljusstrålen går."
+  },
+  "success_criteria": [
+    {
+      "id": "k1",
+      "statement": "Jag kan beskriva att vi ser föremål för att ljus från en ljuskälla reflekteras mot föremålet och når våra ögon."
+    },
+    {
+      "id": "k2",
+      "statement": "Jag kan förklara reflektionslagen och mäta infallsvinkel och reflektionsvinkel mot normalen."
+    },
+    {
+      "id": "k3",
+      "statement": "Jag kan rita hur en ljusstråle reflekteras i en plan spegel, med normal och utsatta vinklar."
+    }
+  ],
+  "curriculum_refs": [
+    {
+      "source": "skolverket",
+      "subject": "Fysik, centralt innehåll i årskurs 4–6, Fysiken i naturen och samhället",
+      "text": "Hur ljus och ljud breder ut sig och kan reflekteras."
+    },
+    {
+      "source": "skolverket",
+      "subject": "Fysik, centralt innehåll i årskurs 4–6, Systematiska undersökningar och granskning av information",
+      "text": "Observationer och experiment med såväl analoga som digitala verktyg. Planering, utförande, värdering av resultat samt dokumentation med ord, bilder och tabeller."
+    }
+  ],
+  "prerequisites": [],
+  "grade_span": "4–6",
+  "stages": [
+    {
+      "kind": "intro",
+      "items": [
+        {
+          "kind": "text",
+          "body": "Du står framför badrumsspegeln och ser ditt eget ansikte. Men hur kommer bilden dit? Och varför kan du se en bok på bordet, fast boken inte lyser själv?\n\nI det här avsnittet undersöker du vad som händer när ljus träffar en yta och studsar tillbaka. Det kallas att ljuset **reflekteras**."
+        },
+        {
+          "kind": "text",
+          "body": "Fundera en stund innan du läser vidare:\n\n- Varifrån kommer ljuset som gör att du kan se den här texten?\n- Vad tror du händer med ljuset när det träffar en spegel?"
+        }
+      ]
+    },
+    {
+      "kind": "explanation",
+      "items": [
+        {
+          "kind": "text",
+          "body": "Ljus breder ut sig i **raka linjer** från en ljuskälla, till exempel solen, en lampa eller en ficklampa. När ljuset träffar en yta kan det studsa tillbaka. Det kallas **reflektion**.\n\nDe flesta saker omkring oss lyser inte själva. Vi ser dem för att ljus från en ljuskälla reflekteras mot föremålet och sedan når in i våra **ögon**. Ögat tar emot ljus, det skickar inte ut något."
+        },
+        {
+          "kind": "definition",
+          "term": "Normal",
+          "body": "En tänkt linje som står **vinkelrätt** (90 grader) mot spegelytan i den punkt där ljusstrålen träffar. Alla vinklar vid reflektion mäts mot normalen, inte mot själva spegeln."
+        },
+        {
+          "kind": "definition",
+          "term": "Reflektionslagen",
+          "body": "När ljus reflekteras i en plan spegel är **infallsvinkeln lika stor som reflektionsvinkeln**.\n\n- *Infallsvinkel*: vinkeln mellan den inkommande ljusstrålen och normalen.\n- *Reflektionsvinkel*: vinkeln mellan den reflekterade ljusstrålen och normalen."
+        },
+        {
+          "kind": "formula",
+          "latex": "\\theta_i = \\theta_r",
+          "spoken": "Theta i är lika med theta r. Infallsvinkeln är lika stor som reflektionsvinkeln.",
+          "legend": "- `θi` är infallsvinkeln, mätt mot normalen\n- `θr` är reflektionsvinkeln, mätt mot normalen"
+        },
+        {
+          "kind": "figure",
+          "description": "Bilden visar en plan spegel som en vågrät linje längst ner. Från mitten av spegeln går en streckad lodrät linje rakt uppåt; den är märkt **normal**. Från övre vänstra hörnet kommer en ljusstråle snett nedåt med en pil som pekar mot spegeln. Den träffar spegeln precis där normalen börjar. Därifrån går en ny stråle snett uppåt åt höger med en pil som pekar bort från spegeln. Mellan den inkommande strålen och normalen finns en båge märkt *infallsvinkel 40°*. Mellan den reflekterade strålen och normalen finns en lika stor båge märkt *reflektionsvinkel 40°*. Bilden ser symmetrisk ut, som om normalen vore en spegelaxel för de två strålarna."
+        },
+        {
+          "kind": "comparison",
+          "columns": ["Egenskap", "Speglande reflektion", "Diffus reflektion"],
+          "rows": [
+            [
+              "Typ av yta",
+              "Mycket slät och blank, till exempel en spegel eller en stilla vattenyta",
+              "Ojämn eller matt, till exempel papper, tyg, en vägg eller din hud"
+            ],
+            [
+              "Vad händer med ljuset?",
+              "Parallella strålar reflekteras åt **samma håll**",
+              "Strålarna reflekteras åt **många olika håll**"
+            ],
+            [
+              "Vad ser vi?",
+              "En spegelbild",
+              "Själva föremålet, men ingen spegelbild"
+            ],
+            [
+              "Gäller reflektionslagen?",
+              "Ja",
+              "Ja, i varje liten del av ytan, men delarna lutar åt olika håll"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "items": [
+        {
+          "kind": "worked_example",
+          "problem": "En ljusstråle från en ficklampa träffar en plan spegel. Vinkeln mellan ljusstrålen och **spegelytan** är 70°. Hur stor är reflektionsvinkeln?",
+          "steps": [
+            "Vinklar vid reflektion ska mätas mot **normalen**, inte mot spegelytan. Den vinkel vi fått är alltså inte infallsvinkeln.",
+            "Normalen står vinkelrätt mot spegeln, så vinkeln mellan normalen och spegelytan är 90°.",
+            "Infallsvinkeln blir därför 90° − 70° = 20°.",
+            "Enligt reflektionslagen är reflektionsvinkeln lika stor som infallsvinkeln: 20°."
+          ],
+          "answer": "Reflektionsvinkeln är **20°**, mätt mot normalen."
+        },
+        {
+          "kind": "figure",
+          "description": "Bilden visar ett enkelt periskop i genomskärning: ett högt, smalt rör som är öppet åt vänster längst upp och åt höger längst ner. I rörets övre ände sitter en plan spegel snett, lutad 45° mot röret. I nedre änden sitter en likadan spegel, parallell med den övre. En ljusstråle kommer vågrätt från vänster in i den övre öppningen, träffar den övre spegeln och reflekteras rakt nedåt genom röret. Längst ner träffar strålen den nedre spegeln och reflekteras vågrätt åt höger ut mot ett öga som tittar in i den nedre öppningen. Vid varje spegel är en streckad normal utritad och infallsvinkel och reflektionsvinkel är båda 45°."
+        },
+        {
+          "kind": "text",
+          "body": "Periskopet visar att reflektionslagen går att använda. Två speglar som lutar 45° styr ljuset runt ett hörn, så att den som tittar kan se över en mur eller upp ur en ubåt."
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "items": [
+        {
+          "kind": "experiment",
+          "materials": [
+            "En plan spegel, gärna en liten spegel som kan stå upp med hjälp av en klädnypa eller en modellerabit",
+            "En ficklampa med en kartongbit framför glaset som har en smal springa, så att ljuset blir en smal stråle",
+            "Ett A4-papper",
+            "Linjal",
+            "Gradskiva",
+            "Blyerts"
+          ],
+          "safety": "**Lys aldrig in i någons ögon**, inte heller via spegeln. Rikta alltid strålen nedåt mot pappret. Om läraren använder en laserpekare gäller samma regel extra noga: titta aldrig in i laserstrålen. Var försiktig med spegelns kanter.",
+          "steps": [
+            "Rita en rak linje tvärs över pappret. Ställ spegeln upprätt med framsidan precis längs linjen.",
+            "Rita med gradskivan en linje som står vinkelrätt mot spegellinjen, mitt på pappret. Det är **normalen**.",
+            "Mörka rummet om det går. Lägg ficklampan på pappret och rikta den smala strålen så att den träffar spegeln precis där normalen börjar.",
+            "Markera två punkter längs den inkommande strålen och två punkter längs den reflekterade strålen. Ta bort spegeln och dra linjer genom punkterna med linjalen.",
+            "Mät infallsvinkeln och reflektionsvinkeln mot normalen med gradskivan. Skriv in dem i en tabell.",
+            "Upprepa med två andra vinklar, till exempel ungefär 20°, 40° och 60°.",
+            "Jämför värdena i tabellen. Fundera på varför de kanske inte blir exakt lika."
+          ],
+          "observe": "Infallsvinkeln och reflektionsvinkeln blir ungefär lika stora varje gång. Små skillnader på någon grad beror oftast på att strålen är lite bred eller att det är svårt att mäta exakt. Det är en del av att värdera resultatet."
+        },
+        {
+          "kind": "exercise",
+          "prompt": "En ljusstråle träffar en plan spegel med infallsvinkeln 35°, mätt mot normalen. Hur stor är reflektionsvinkeln?",
+          "response": {
+            "kind": "number",
+            "value": 35,
+            "tolerance": 0,
+            "unit": "°"
+          },
+          "hints": [
+            "Läs reflektionslagen igen: hur förhåller sig de två vinklarna till varandra?",
+            "Båda vinklarna mäts mot samma linje, normalen."
+          ],
+          "feedback": {
+            "correct": "Rätt! Reflektionsvinkeln är lika stor som infallsvinkeln, alltså 35°.",
+            "incorrect": "Inte riktigt. Om du svarade 55° har du räknat med vinkeln mot spegelytan. Båda vinklarna mäts mot normalen, och då är de lika stora.",
+            "misconception_ids": ["m-vinkel-yta"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Du sitter i ett rum där taklampan är tänd och tittar på en bok som ligger på bordet. Vilket påstående beskriver bäst varför du kan se boken?",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "Ögat skickar ut osynliga strålar som träffar boken.",
+              "Ljus från lampan reflekteras mot boken och når in i ögat.",
+              "Boken lyser svagt av sig själv.",
+              "Man kan bara se boken om den är blank som en spegel."
+            ],
+            "correct": [1]
+          },
+          "hints": [
+            "Tänk på vad som händer om du släcker lampan och drar ner rullgardinen helt.",
+            "Är det boken eller lampan som är ljuskällan?"
+          ],
+          "feedback": {
+            "correct": "Rätt! Lampan är ljuskällan. Ljuset reflekteras mot boken åt många håll, och en del av det når ditt öga.",
+            "incorrect": "Titta igen. I ett helt mörkt rum ser du ingenting, fast ögonen är öppna. Ögat tar emot ljus, det skickar inte ut något. Och även matta ytor reflekterar ljus, fast åt många olika håll.",
+            "misconception_ids": ["m-ogat-skickar", "m-bara-blanka"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Vad heter den tänkta linjen som står vinkelrätt mot spegeln i den punkt där ljusstrålen träffar? Svara med ett ord.",
+          "response": {
+            "kind": "short_text",
+            "accepted": ["normal", "normalen", "en normal"]
+          },
+          "hints": [
+            "Det är linjen som både infallsvinkeln och reflektionsvinkeln mäts mot.",
+            "Ordet börjar på n."
+          ],
+          "feedback": {
+            "correct": "Rätt, det är **normalen**. Kom ihåg att alla vinklar vid reflektion mäts mot den.",
+            "incorrect": "Linjen kallas **normalen**. Den står i 90° mot spegelytan, och det är mot den vi mäter vinklarna.",
+            "misconception_ids": ["m-vinkel-yta"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "assessment",
+      "items": [
+        {
+          "kind": "check",
+          "prompt": "Förklara med egna ord hur det går till när du ser en fotboll som ligger på gräset en solig dag. Skriv om var ljuset kommer ifrån, vad som händer med det och var det tar vägen.",
+          "response": {
+            "kind": "long_text",
+            "rubric": [
+              "Eleven anger att solen är ljuskällan.",
+              "Eleven beskriver att ljuset reflekteras mot fotbollen.",
+              "Eleven beskriver att det reflekterade ljuset når in i ögat, och att ögat tar emot ljus i stället för att skicka ut det."
+            ]
+          },
+          "criteria": ["k1"],
+          "evidence_kind": "explanation"
+        },
+        {
+          "kind": "check",
+          "prompt": "En ljusstråle träffar en plan spegel. Vinkeln mellan strålen och **spegelytan** är 60°. Hur stor är reflektionsvinkeln?",
+          "response": {
+            "kind": "choice",
+            "options": ["60°", "30°", "120°", "90°"],
+            "correct": [1]
+          },
+          "criteria": ["k2"],
+          "evidence_kind": "response"
+        },
+        {
+          "kind": "check",
+          "prompt": "Rita en plan spegel som ett rakt streck. Rita en ljusstråle som träffar spegeln med infallsvinkeln 30°. Rita ut normalen och den reflekterade strålen, och skriv ut båda vinklarna. Använd linjal och gradskiva.",
+          "response": {
+            "kind": "upload",
+            "instructions": "Fotografera din teckning så att hela spegeln, normalen, båda strålarna och vinklarna syns tydligt. Ladda sedan upp bilden."
+          },
+          "criteria": ["k2", "k3"],
+          "evidence_kind": "artifact"
+        }
+      ]
+    },
+    {
+      "kind": "summary",
+      "items": [
+        {
+          "kind": "key_point",
+          "body": "Ljus går i raka linjer och kan **reflekteras**, alltså studsa tillbaka, när det träffar en yta."
+        },
+        {
+          "kind": "key_point",
+          "body": "Vi ser föremål för att ljus från en ljuskälla reflekteras mot dem och når in i **ögat**. Ögat tar emot ljus, det skickar inte ut något."
+        },
+        {
+          "kind": "key_point",
+          "body": "**Reflektionslagen**: infallsvinkeln är lika stor som reflektionsvinkeln. Båda mäts mot **normalen**, den linje som står vinkelrätt mot spegeln."
+        },
+        {
+          "kind": "key_point",
+          "body": "En slät yta ger *speglande* reflektion och en spegelbild. En matt yta ger *diffus* reflektion, där ljuset sprids åt många håll."
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m-vinkel-yta",
+      "belief": "Infallsvinkeln och reflektionsvinkeln mäts mellan ljusstrålen och **spegelytan**.",
+      "correction": "Vinklarna mäts mot **normalen**, den tänkta linje som står vinkelrätt mot spegeln. En stråle som bildar 60° med spegelytan har infallsvinkeln 30°."
+    },
+    {
+      "id": "m-ogat-skickar",
+      "belief": "Vi ser saker för att ögat skickar ut strålar som träffar dem.",
+      "correction": "Ögat **tar emot** ljus. Ljus från en ljuskälla reflekteras mot föremålet och når in i ögat. I ett helt mörkt rum ser vi ingenting, fast ögonen är öppna."
+    },
+    {
+      "id": "m-bara-blanka",
+      "belief": "Bara blanka ytor som speglar reflekterar ljus.",
+      "correction": "Nästan alla ytor reflekterar ljus. Matta ytor sprider ljuset åt många håll (*diffus reflektion*), därför ger de ingen spegelbild men vi kan ändå se dem."
+    }
+  ],
+  "estimated_minutes": 60,
+  "status": "draft"
+}

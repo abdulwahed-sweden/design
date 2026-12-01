@@ -1,0 +1,319 @@
+{
+  "id": "sv.grammatik.verb",
+  "version": "1.0.0",
+  "locale": "sv-SE",
+  "title": "Identifiera verb i meningar",
+  "subject": "swedish",
+  "area": "Grammatik",
+  "objective": {
+    "verb": "identifiera",
+    "statement": "Eleven kan identifiera verb i meningar, också hjälpverb och verb som inte beskriver en rörelse, och visa det med tidstestet."
+  },
+  "success_criteria": [
+    {
+      "id": "k1",
+      "statement": "Jag kan hitta verbet i en mening, även när verbet inte beskriver en rörelse."
+    },
+    {
+      "id": "k2",
+      "statement": "Jag kan sätta ett verb i olika tidsformer och använda det för att avgöra om ett ord är ett verb."
+    },
+    {
+      "id": "k3",
+      "statement": "Jag kan hitta både hjälpverbet och huvudverbet när en mening har två verb."
+    },
+    {
+      "id": "k4",
+      "statement": "Jag kan skilja ett verb från ett substantiv som betyder en handling."
+    }
+  ],
+  "curriculum_refs": [
+    {
+      "source": "skolverket",
+      "subject": "Svenska, centralt innehåll årskurs 4–6, Läsa och skriva",
+      "text": "Stavning, ords böjningsformer och ordklasser."
+    },
+    {
+      "source": "skolverket",
+      "subject": "Svenska, syfte",
+      "text": "Genom undervisningen ska eleverna ges möjlighet att utveckla kunskaper om svenska språket, dess normer, uppbyggnad, historia och utveckling samt om hur språkbruk varierar beroende på sociala sammanhang och medier."
+    }
+  ],
+  "prerequisites": [],
+  "grade_span": "4–6",
+  "stages": [
+    {
+      "kind": "intro",
+      "items": [
+        {
+          "kind": "text",
+          "body": "Läs meningen: *Klara springer till bussen.* Ordet *springer* berättar vad Klara gör. Men i meningen *Klara är trött* finns det också ett verb, fast ingen rör sig. Vilket ord är det? I den här lektionen lär du dig tester som hjälper dig att hitta verben i en mening."
+        },
+        {
+          "kind": "key_point",
+          "body": "Varje fullständig mening har minst ett verb. Verbet är meningens motor."
+        }
+      ]
+    },
+    {
+      "kind": "explanation",
+      "items": [
+        {
+          "kind": "definition",
+          "term": "Verb",
+          "body": "En ordklass. Verb berättar vad någon *gör*, vad som *händer* eller hur något *är*. Exempel: *springer*, *regnar*, *är*, *har*, *tycker*, *finns*."
+        },
+        {
+          "kind": "text",
+          "body": "Tre tester hjälper dig att hitta verbet:\n- **Tidstestet:** ett verb kan byta tidsform. *Jag springer* (nu), *jag sprang* (förut), *jag har sprungit*. Går ordet inte att sätta i en annan tid är det inte ett verb.\n- **Att-testet:** sätt *att* framför ordets grundform. *Att springa*, *att vara*, *att tycka* fungerar. *Att löpning* fungerar inte.\n- **Fråga-testet:** fråga *Vad gör någon?* eller *Vad händer?* Svaret är ofta ett verb. Det här testet fungerar sämre på verb som *är* och *finns*, så använd tidstestet när du är osäker."
+        },
+        {
+          "kind": "comparison",
+          "columns": ["Form", "Kallas", "springa", "vara", "ha"],
+          "rows": [
+            [
+              "Grundform",
+              "infinitiv",
+              "*(att) springa*",
+              "*(att) vara*",
+              "*(att) ha*"
+            ],
+            ["Nu", "presens", "*springer*", "*är*", "*har*"],
+            ["Förut", "preteritum", "*sprang*", "*var*", "*hade*"],
+            [
+              "Har hänt",
+              "perfekt",
+              "*har sprungit*",
+              "*har varit*",
+              "*har haft*"
+            ]
+          ]
+        },
+        {
+          "kind": "definition",
+          "term": "Hjälpverb",
+          "body": "Ett verb som står tillsammans med ett annat verb, huvudverbet, och hjälper till att uttrycka tid, vilja eller möjlighet. Vanliga hjälpverb är *kan*, *ska*, *vill*, *måste*, *har* och *hade*. I *Vi ska åka* är *ska* hjälpverb och *åka* huvudverb."
+        },
+        {
+          "kind": "text",
+          "body": "En mening kan alltså ha **flera verb**. Efter hjälpverben *kan*, *ska*, *vill* och *måste* står huvudverbet i infinitiv: *Hon kan simma.* Efter *har* och *hade* står huvudverbet i en form som slutar på *-t*: *Hon har simmat.*"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "items": [
+        {
+          "kind": "worked_example",
+          "problem": "Hitta verben i meningen: *Mina kusiner har bott i Luleå i tre år.*",
+          "steps": [
+            "Fråga: Vad gör kusinerna? De *bor*. Ordet i meningen är *bott*.",
+            "Tidstestet: *bor*, *bodde*, *har bott*. Ordet byter tidsform, alltså är *bott* ett verb.",
+            "Titta på ordet före: *har*. Tidstestet: *har*, *hade*. Det är också ett verb, här ett hjälpverb.",
+            "Pröva de andra orden: *kusiner*, *Luleå* och *år* går inte att sätta i en annan tid. De är inte verb."
+          ],
+          "answer": "Meningen har två verb: hjälpverbet *har* och huvudverbet *bott*."
+        },
+        {
+          "kind": "worked_example",
+          "problem": "Är *löpningen* ett verb i meningen *Löpningen tog en halvtimme*?",
+          "steps": [
+            "Ordet *löpningen* handlar om en handling, att löpa. Det kan lura dig.",
+            "Tidstestet: *löpningen*, *löpningade*? Det går inte. Att-testet: *att löpning* fungerar inte heller.",
+            "Man kan däremot säga *en löpning* och *löpningen*. Då är det ett substantiv.",
+            "Pröva *tog*: *tar*, *tog*, *har tagit*. Det fungerar."
+          ],
+          "answer": "*Löpningen* är ett substantiv. Verbet i meningen är *tog*."
+        }
+      ]
+    },
+    {
+      "kind": "practice",
+      "items": [
+        {
+          "kind": "exercise",
+          "prompt": "Vilket ord är verbet i meningen *Det finns mjölk i kylskåpet*?",
+          "response": {
+            "kind": "choice",
+            "options": ["*Det*", "*finns*", "*mjölk*", "*kylskåpet*"],
+            "correct": [1]
+          },
+          "hints": [
+            "Pröva tidstestet på varje ord. Vilket ord kan bli *fanns*?",
+            "Ett verb behöver inte beskriva en rörelse."
+          ],
+          "feedback": {
+            "correct": "Rätt. *Finns* kan bli *fanns* och *har funnits*, så det är ett verb, fast ingenting rör sig.",
+            "incorrect": "Pröva tidstestet: *finns*, *fanns*, *har funnits*. Det är bara *finns* som kan byta tidsform.",
+            "misconception_ids": ["m-bara-rorelse"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Välj **alla** ord som är verb.",
+          "response": {
+            "kind": "choice",
+            "options": [
+              "*tycker*",
+              "*simning*",
+              "*är*",
+              "*har*",
+              "*lekplats*",
+              "*sover*"
+            ],
+            "correct": [0, 2, 3, 5]
+          },
+          "hints": [
+            "Sätt *att* framför grundformen: *att tycka*, *att simning*?",
+            "Kan ordet bli något som hände igår?"
+          ],
+          "feedback": {
+            "correct": "Rätt. *Tycker*, *är*, *har* och *sover* kan alla byta tidsform: *tyckte*, *var*, *hade*, *sov*.",
+            "incorrect": "Både *är* och *har* är verb, fast de inte är rörelser. *Simning* är ett substantiv: man säger *en simning*, inte *att simning*.",
+            "misconception_ids": ["m-bara-rorelse", "m-handling-alltid-verb"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Skriv verbet i preteritum. *Idag skriver jag en dikt. Igår ___ jag en saga.*",
+          "response": {
+            "kind": "short_text",
+            "accepted": ["skrev"]
+          },
+          "hints": [
+            "Preteritum är formen för något som hände förut.",
+            "Grundformen är *att skriva*. Tänk på *jag sprang*, inte *jag springde*."
+          ],
+          "feedback": {
+            "correct": "Rätt. *Skriva*, *skriver*, *skrev*, *har skrivit*.",
+            "incorrect": "Rätt svar är *skrev*. *Skriva* är ett starkt verb: vokalen ändras i preteritum, som i *springa* och *sprang*."
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Meningen *Vi ska åka till mormor på lördag* har ett hjälpverb. Skriv hjälpverbet.",
+          "response": {
+            "kind": "short_text",
+            "accepted": ["ska", "skall"]
+          },
+          "hints": [
+            "Meningen har två verb. Vilket av dem står först?",
+            "Hjälpverbet står framför huvudverbet, som är i infinitiv."
+          ],
+          "feedback": {
+            "correct": "Rätt. *Ska* är hjälpverb och *åka* är huvudverb.",
+            "incorrect": "Hjälpverbet är *ska*. Det hjälper huvudverbet *åka* att visa att resan händer i framtiden.",
+            "misconception_ids": ["m-ett-verb"]
+          }
+        },
+        {
+          "kind": "exercise",
+          "prompt": "Hur många verb finns det i meningen *Jonas vill spela fotboll efter skolan*?",
+          "response": {
+            "kind": "choice",
+            "options": ["Ett", "Två", "Tre"],
+            "correct": [1]
+          },
+          "hints": [
+            "Pröva tidstestet på *vill* och på *spela*.",
+            "*Fotboll* och *skolan* går att sätta *en* eller *ett* framför."
+          ],
+          "feedback": {
+            "correct": "Rätt. *Vill* är hjälpverb och *spela* är huvudverb.",
+            "incorrect": "Både *vill* (*ville*) och *spela* (*spelade*) kan byta tidsform. Meningen har två verb.",
+            "misconception_ids": ["m-ett-verb"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "assessment",
+      "items": [
+        {
+          "kind": "check",
+          "prompt": "Skriv verbet i meningen *Min morfar har en röd båt*.",
+          "response": {
+            "kind": "short_text",
+            "accepted": ["har"]
+          },
+          "criteria": ["k1"],
+          "evidence_kind": "response"
+        },
+        {
+          "kind": "check",
+          "prompt": "Välj **alla** verb i meningen *Ellen tycker att vintern är för lång*.",
+          "response": {
+            "kind": "choice",
+            "options": ["*Ellen*", "*tycker*", "*vintern*", "*är*", "*lång*"],
+            "correct": [1, 3]
+          },
+          "criteria": ["k1"],
+          "evidence_kind": "response"
+        },
+        {
+          "kind": "check",
+          "prompt": "Sätt verbet i preteritum. *Hunden sitter vid dörren. Igår ___ den i soffan.*",
+          "response": {
+            "kind": "short_text",
+            "accepted": ["satt"]
+          },
+          "criteria": ["k2"],
+          "evidence_kind": "response"
+        },
+        {
+          "kind": "check",
+          "prompt": "Skriv **huvudverbet** i meningen *Vi har målat staketet*.",
+          "response": {
+            "kind": "short_text",
+            "accepted": ["målat"]
+          },
+          "criteria": ["k3"],
+          "evidence_kind": "response"
+        },
+        {
+          "kind": "check",
+          "prompt": "Vilket av orden är **inte** ett verb? Använd tidstestet.",
+          "response": {
+            "kind": "choice",
+            "options": ["*cyklar*", "*cykling*", "*cyklade*", "*har cyklat*"],
+            "correct": [1]
+          },
+          "criteria": ["k2", "k4"],
+          "evidence_kind": "response"
+        }
+      ]
+    },
+    {
+      "kind": "summary",
+      "items": [
+        {
+          "kind": "key_point",
+          "body": "Ett verb kan byta tidsform: *springer*, *sprang*, *har sprungit*. Det är det säkraste testet."
+        },
+        {
+          "kind": "text",
+          "body": "- Verb är inte bara rörelser. *Är*, *har*, *tycker* och *finns* är också verb.\n- Ett ord som betyder en handling kan vara ett substantiv, till exempel *löpning* och *simning*.\n- En mening kan ha flera verb: ett hjälpverb som *kan*, *ska* eller *har* och ett huvudverb."
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m-bara-rorelse",
+      "belief": "Verb är bara ord för rörelser, som *springa* och *hoppa*.",
+      "correction": "Verb kan också beskriva hur något är eller vad någon tänker och känner: *är*, *har*, *tycker*, *finns*. Tidstestet visar det: *är*, *var*, *har varit*."
+    },
+    {
+      "id": "m-handling-alltid-verb",
+      "belief": "Alla ord som betyder en handling är verb, till exempel *löpning*.",
+      "correction": "*Löpning* är ett substantiv: man säger *en löpning* och *löpningen*. Det kan inte byta tidsform. Verbet är *att löpa* eller *att springa*."
+    },
+    {
+      "id": "m-ett-verb",
+      "belief": "En mening har bara ett verb.",
+      "correction": "En mening kan ha ett hjälpverb och ett huvudverb, som i *Hon kan simma* eller *Vi har ätit*. Båda är verb."
+    }
+  ],
+  "estimated_minutes": 30,
+  "status": "draft"
+}
