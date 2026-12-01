@@ -35,5 +35,5 @@ jobs:
       - name: Generated files are up to date
         run: |
           git status --porcelain
-          git diff --exit-code -- public registry registry.json
-          test -z "$(git status --porcelain -- public registry registry.json)"
+          git diff --exit-code -- public registry registry.json contract
+          test -z "$(git status --porcelain -- public registry registry.json contract)"

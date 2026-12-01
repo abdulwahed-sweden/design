@@ -1,0 +1,651 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://abdulwahed-sweden.github.io/design/contract/learning-unit.schema.json",
+  "title": "LearningUnit",
+  "description": "The smallest complete learning unit: one observable objective, its explanation, practice and check. Stateless and presentation-neutral: no student data, HTML, colours or component names.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "locale",
+    "title",
+    "subject",
+    "area",
+    "objective",
+    "success_criteria",
+    "curriculum_refs",
+    "prerequisites",
+    "grade_span",
+    "stages",
+    "misconceptions",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "description": "<subject>.<area>.<concept>, ascii lowercase.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.[a-z0-9]+(-[a-z0-9]+)*\\.[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "description": "Semantic version.",
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+      "examples": ["sv-SE"]
+    },
+    "title": {
+      "$ref": "#/$defs/PlainText"
+    },
+    "subject": {
+      "$ref": "#/$defs/SubjectId"
+    },
+    "area": {
+      "$ref": "#/$defs/PlainText"
+    },
+    "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verb", "statement"],
+      "properties": {
+        "verb": {
+          "description": "Observable verb only.",
+          "type": "string",
+          "minLength": 2
+        },
+        "statement": {
+          "$ref": "#/$defs/PlainText"
+        }
+      }
+    },
+    "success_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement"],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "statement": {
+            "$ref": "#/$defs/PlainText"
+          }
+        }
+      }
+    },
+    "curriculum_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "subject", "text"],
+        "properties": {
+          "source": {
+            "const": "skolverket"
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "description": "Verbatim quote.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "prerequisites": {
+      "description": "Unit ids.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "grade_span": {
+      "type": "string",
+      "pattern": "^\\d{1,2}–\\d{1,2}$",
+      "examples": ["4–6"]
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Stage"
+      }
+    },
+    "misconceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "belief", "correction"],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "belief": {
+            "$ref": "#/$defs/RichText"
+          },
+          "correction": {
+            "$ref": "#/$defs/RichText"
+          }
+        }
+      }
+    },
+    "estimated_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": ["draft", "approved", "deprecated"]
+    }
+  },
+  "$defs": {
+    "PlainText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "RichText": {
+      "description": "Restricted Markdown: bold, italic, lists, inline code.",
+      "type": "string",
+      "minLength": 1
+    },
+    "LocalId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "SubjectId": {
+      "enum": [
+        "mathematics",
+        "swedish",
+        "english",
+        "physics",
+        "chemistry",
+        "biology",
+        "geography",
+        "history",
+        "social-studies",
+        "religious-studies",
+        "technology",
+        "arts",
+        "music",
+        "physical-education",
+        "home-economics",
+        "crafts"
+      ]
+    },
+    "StageKind": {
+      "enum": [
+        "intro",
+        "prerequisites",
+        "explanation",
+        "example",
+        "practice",
+        "assessment",
+        "summary"
+      ]
+    },
+    "Stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "items"],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/StageKind"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LearningItem"
+          }
+        }
+      }
+    },
+    "LearningItem": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TextItem"
+        },
+        {
+          "$ref": "#/$defs/DefinitionItem"
+        },
+        {
+          "$ref": "#/$defs/FormulaItem"
+        },
+        {
+          "$ref": "#/$defs/FigureItem"
+        },
+        {
+          "$ref": "#/$defs/TimelineItem"
+        },
+        {
+          "$ref": "#/$defs/MapItem"
+        },
+        {
+          "$ref": "#/$defs/ComparisonItem"
+        },
+        {
+          "$ref": "#/$defs/WorkedExampleItem"
+        },
+        {
+          "$ref": "#/$defs/ExperimentItem"
+        },
+        {
+          "$ref": "#/$defs/ExerciseItem"
+        },
+        {
+          "$ref": "#/$defs/CheckItem"
+        },
+        {
+          "$ref": "#/$defs/KeyPointItem"
+        }
+      ]
+    },
+    "TextItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "body"],
+      "properties": {
+        "kind": {
+          "const": "text"
+        },
+        "body": {
+          "$ref": "#/$defs/RichText"
+        }
+      }
+    },
+    "DefinitionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "term", "body"],
+      "properties": {
+        "kind": {
+          "const": "definition"
+        },
+        "term": {
+          "$ref": "#/$defs/PlainText"
+        },
+        "body": {
+          "$ref": "#/$defs/RichText"
+        }
+      }
+    },
+    "FormulaItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "latex", "spoken"],
+      "properties": {
+        "kind": {
+          "const": "formula"
+        },
+        "latex": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spoken": {
+          "description": "How the formula is read aloud.",
+          "$ref": "#/$defs/PlainText"
+        },
+        "legend": {
+          "$ref": "#/$defs/RichText"
+        }
+      }
+    },
+    "FigureItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "description"],
+      "properties": {
+        "kind": {
+          "const": "figure"
+        },
+        "description": {
+          "description": "Full text description: the figure must work without the image.",
+          "$ref": "#/$defs/RichText"
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "TimelineItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "events"],
+      "properties": {
+        "kind": {
+          "const": "timeline"
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date", "label"],
+            "properties": {
+              "date": {
+                "$ref": "#/$defs/PlainText"
+              },
+              "label": {
+                "$ref": "#/$defs/RichText"
+              }
+            }
+          }
+        }
+      }
+    },
+    "MapItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "description", "places"],
+      "properties": {
+        "kind": {
+          "const": "map"
+        },
+        "description": {
+          "$ref": "#/$defs/RichText"
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlainText"
+          }
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ComparisonItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "columns", "rows"],
+      "properties": {
+        "kind": {
+          "const": "comparison"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/PlainText"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/RichText"
+            }
+          }
+        }
+      }
+    },
+    "WorkedExampleItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "problem", "steps", "answer"],
+      "properties": {
+        "kind": {
+          "const": "worked_example"
+        },
+        "problem": {
+          "$ref": "#/$defs/RichText"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/RichText"
+          }
+        },
+        "answer": {
+          "$ref": "#/$defs/RichText"
+        }
+      }
+    },
+    "ExperimentItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "materials", "steps", "observe"],
+      "properties": {
+        "kind": {
+          "const": "experiment"
+        },
+        "materials": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PlainText"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/RichText"
+          }
+        },
+        "safety": {
+          "$ref": "#/$defs/RichText"
+        },
+        "observe": {
+          "$ref": "#/$defs/RichText"
+        }
+      }
+    },
+    "ExerciseItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "prompt", "response", "hints", "feedback"],
+      "properties": {
+        "kind": {
+          "const": "exercise"
+        },
+        "prompt": {
+          "$ref": "#/$defs/RichText"
+        },
+        "response": {
+          "$ref": "#/$defs/Response"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RichText"
+          }
+        },
+        "feedback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["correct", "incorrect"],
+          "properties": {
+            "correct": {
+              "$ref": "#/$defs/RichText"
+            },
+            "incorrect": {
+              "$ref": "#/$defs/RichText"
+            },
+            "misconception_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LocalId"
+              }
+            }
+          }
+        }
+      }
+    },
+    "CheckItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "prompt", "response", "criteria", "evidence_kind"],
+      "properties": {
+        "kind": {
+          "const": "check"
+        },
+        "prompt": {
+          "$ref": "#/$defs/RichText"
+        },
+        "response": {
+          "$ref": "#/$defs/Response"
+        },
+        "criteria": {
+          "description": "Success criterion ids.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LocalId"
+          }
+        },
+        "evidence_kind": {
+          "$ref": "#/$defs/EvidenceKind"
+        }
+      }
+    },
+    "KeyPointItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "body"],
+      "properties": {
+        "kind": {
+          "const": "key_point"
+        },
+        "body": {
+          "$ref": "#/$defs/RichText"
+        }
+      }
+    },
+    "EvidenceKind": {
+      "enum": ["response", "explanation", "artifact", "observation"]
+    },
+    "Response": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ChoiceResponse"
+        },
+        {
+          "$ref": "#/$defs/NumberResponse"
+        },
+        {
+          "$ref": "#/$defs/ShortTextResponse"
+        },
+        {
+          "$ref": "#/$defs/LongTextResponse"
+        },
+        {
+          "$ref": "#/$defs/UploadResponse"
+        }
+      ]
+    },
+    "ChoiceResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "options", "correct"],
+      "properties": {
+        "kind": {
+          "const": "choice"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/RichText"
+          }
+        },
+        "correct": {
+          "description": "Indexes into options (0-based). More than one means select all.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "NumberResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "value"],
+      "properties": {
+        "kind": {
+          "const": "number"
+        },
+        "value": {
+          "type": "number"
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ShortTextResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "accepted"],
+      "properties": {
+        "kind": {
+          "const": "short_text"
+        },
+        "accepted": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "LongTextResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "rubric"],
+      "properties": {
+        "kind": {
+          "const": "long_text"
+        },
+        "rubric": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/RichText"
+          }
+        }
+      }
+    },
+    "UploadResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "instructions"],
+      "properties": {
+        "kind": {
+          "const": "upload"
+        },
+        "instructions": {
+          "$ref": "#/$defs/RichText"
+        }
+      }
+    }
+  }
+}

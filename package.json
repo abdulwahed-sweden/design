@@ -18,11 +18,13 @@
     "format:check": "prettier --check .",
     "icons:build": "tsx scripts/build-icons.ts",
     "tokens:build": "tsx scripts/build-tokens.ts",
-    "registry:build": "node -e \"require('fs').rmSync('public/r',{recursive:true,force:true})\" && pnpm patterns:build && pnpm tokens:build && pnpm icons:build && shadcn build && prettier --write --log-level warn registry.json public/r",
+    "registry:build": "node -e \"require('fs').rmSync('public/r',{recursive:true,force:true})\" && pnpm contract:build && pnpm patterns:build && pnpm tokens:build && pnpm icons:build && shadcn build && prettier --write --log-level warn registry.json public/r",
     "check:contrast": "tsx scripts/check-contrast.ts",
-    "check": "pnpm lint && pnpm typecheck && pnpm check:contrast",
+    "check": "pnpm lint && pnpm typecheck && pnpm units:validate && pnpm check:contrast",
     "patterns:build": "tsx scripts/build-patterns.ts",
-    "check:neutral": "tsx scripts/check-neutral.ts"
+    "check:neutral": "tsx scripts/check-neutral.ts",
+    "contract:build": "tsx scripts/build-contract.ts",
+    "units:validate": "tsx scripts/validate-units.ts"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
@@ -34,6 +36,7 @@
   "dependencies": {
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "katex": "0.19.1",
     "next": "16.4.6",
     "radix-ui": "1.8.1",
     "react": "19.3.1",
@@ -48,9 +51,11 @@
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "ajv": "8.20.0",
     "culori": "4.0.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
+    "json-schema-to-typescript": "16.0.0",
     "opentype.js": "2.0.0",
     "postcss": "8.5.34",
     "prettier": "3.10.1",

@@ -5,3 +5,5 @@ public/r/
 public/tokens/
 registry/atlas/icons/subjects/
 registry/atlas/patterns/
+contract/types.ts
+registry/atlas/learning/unit-types.ts
